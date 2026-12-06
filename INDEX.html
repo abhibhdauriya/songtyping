@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>songtyping.in — India & World Lyrics Typing Studio</title>
+  <title>songtyping.in — Universal & Indian Lyrics Typing Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
   <script>
@@ -33,9 +33,9 @@
       font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
     }
     .glass-card {
-      background: linear-gradient(145deg, rgba(19, 25, 41, 0.88), rgba(13, 17, 28, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.14);
-      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.7);
+      background: linear-gradient(145deg, rgba(19, 25, 41, 0.90), rgba(13, 17, 28, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.75);
     }
     .caret-blink {
       animation: blink 1s step-end infinite;
@@ -60,9 +60,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-lg tracking-tight text-white">songtyping<span class="text-sky-400">.in</span></span>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Free Beta</span>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Universal Beta</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Type with Indian & Global Music • Track & Improve Speed</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Type with Indian & World Music • Search by Song, Artist & Speed</p>
         </div>
       </div>
 
@@ -77,7 +77,6 @@
           <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-mono">0 WPM</span>
         </button>
 
-        <!-- Auth Button -->
         <div id="auth-area">
           <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 hover:opacity-95 text-white shadow-md shadow-sky-500/20 transition">
             Login / OTP
@@ -90,18 +89,41 @@
   <!-- Main Studio View -->
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
-    <!-- Viral Insta Reels & YT Trending Strip -->
-    <section class="glass-card rounded-2xl p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
-            VIRAL INSTA REELS & YT TRENDING
-          </span>
-          <span class="text-xs text-slate-400 hidden md:inline">Tap any track to load lyrics & start typing</span>
+    <!-- Universal Song, Artist & Speed Search + Filters -->
+    <section class="glass-card rounded-2xl p-4 space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Search by Song / Artist -->
+        <div class="relative flex-1">
+          <input
+            id="song-search-input"
+            type="text"
+            oninput="handleCatalogSearch()"
+            placeholder="Search song or artist (e.g., Arijit Singh, Karan Aujla, Seedhe Maut, ROSÉ, Weeknd)..."
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-4 pr-24 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+          />
+          <button
+            onclick="searchOnYouTubePopup()"
+            title="Search this query directly on YouTube"
+            class="absolute right-1.5 top-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition"
+          >
+            YT Search ↗
+          </button>
         </div>
 
-        <!-- Language Filter Pills -->
+        <!-- Typing Speed Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
+          <span class="text-[11px] font-semibold text-slate-400 mr-1 shrink-0">Speed:</span>
+          <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white shrink-0">All Speeds</button>
+          <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Beginner (&lt;40 WPM)</button>
+          <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Medium (40–55)</button>
+          <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Pro / Rap (55+)</button>
+        </div>
+      </div>
+
+      <!-- Universal Language Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="lang-filters">
+          <span class="text-[11px] font-semibold text-slate-400 mr-1">Language:</span>
           <button onclick="filterLanguage('all')" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">All</button>
           <button onclick="filterLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Hindi</button>
           <button onclick="filterLanguage('Punjabi')" data-lang="Punjabi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Punjabi</button>
@@ -110,13 +132,14 @@
           <button onclick="filterLanguage('English')" data-lang="English" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">English</button>
           <button onclick="filterLanguage('Korean')" data-lang="Korean" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Korean</button>
         </div>
+        <span id="catalog-count" class="text-[11px] text-slate-400 font-mono">Showing 9 tracks</span>
       </div>
 
-      <!-- Song Cards Strip -->
-      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      <!-- Filtered Song Cards Grid -->
+      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
     </section>
 
-    <!-- Main Player + Controls Grid -->
+    <!-- Main Player + Song Controls Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Standard Reliable YouTube IFrame Embed -->
       <div class="lg:col-span-5 glass-card rounded-2xl p-3 flex flex-col justify-between">
@@ -132,7 +155,7 @@
           </iframe>
         </div>
         <div class="flex items-center justify-between mt-2.5 px-1 text-xs text-slate-400">
-          <span>Click Play on video, then start typing below</span>
+          <span>Press Play on video, then type in the box below</span>
           <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-medium">
             Open in YouTube ↗
           </a>
@@ -144,7 +167,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span id="song-lang-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-sky-500/15 text-sky-300 border border-sky-500/30">HINDI</span>
-            <span id="song-tag-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-violet-500/15 text-violet-300 border border-violet-500/30">TRENDING</span>
+            <span id="song-tag-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-violet-500/15 text-violet-300 border border-violet-500/30">SUPERHIT</span>
             <span id="song-target-wpm" class="text-xs text-slate-400 font-mono">Target: 42 WPM</span>
           </div>
           <h1 id="song-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Kesariya (Brahmastra)</h1>
@@ -153,7 +176,6 @@
 
         <!-- Game Mode & Script Switchers -->
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Game Mode -->
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
             <button onclick="setGameMode('full')" id="mode-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">
               Full Lyrics Sync
@@ -163,7 +185,6 @@
             </button>
           </div>
 
-          <!-- Script Switcher -->
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
             <button onclick="setScriptMode('roman')" id="script-roman" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 text-white transition">
               Roman / Hinglish
@@ -173,12 +194,10 @@
             </button>
           </div>
 
-          <!-- Loop Line Toggle -->
           <button onclick="toggleLoopLine()" id="btn-loop" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500/50 transition">
             Loop Line: OFF
           </button>
 
-          <!-- Restart -->
           <button onclick="restartSong()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition">
             Restart
           </button>
@@ -189,7 +208,7 @@
           <input
             id="custom-yt-input"
             type="text"
-            placeholder="Paste any YouTube song link or Video ID..."
+            placeholder="Paste any YouTube song link or 11-char Video ID to load..."
             class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
           />
           <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
@@ -199,13 +218,13 @@
       </div>
     </section>
 
-    <!-- Live Typing Arena -->
-    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+    <!-- Live Typing Arena (Visible Input + Karaoke Display) -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border border-sky-500/30">
       <!-- Live Metrics Bar -->
       <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="arena-status" class="text-xs font-semibold text-slate-300">Ready — Start typing the highlighted line below</span>
+          <span id="arena-status" class="text-xs font-semibold text-slate-300">Ready — Type the highlighted line inside the input box below</span>
         </div>
 
         <div class="flex items-center gap-5 font-mono">
@@ -234,35 +253,35 @@
         <div id="native-keys-list" class="flex flex-wrap gap-1"></div>
       </div>
 
-      <!-- Lyrics Display Box -->
+      <!-- Karaoke Lyrics Display Box -->
       <div
-        id="typing-box"
-        tabindex="0"
         onclick="focusTypingInput()"
-        class="relative rounded-2xl bg-slate-950/90 border border-slate-800 focus:border-sky-500/60 p-5 sm:p-7 cursor-text transition space-y-4 outline-none"
+        class="rounded-2xl bg-slate-950/95 border border-slate-800 p-5 sm:p-6 cursor-text space-y-3"
       >
-        <!-- Previous Line -->
-        <div id="line-prev" class="text-sm sm:text-base font-mono text-slate-600 min-h-[24px] select-none"></div>
-
-        <!-- Active Current Line -->
+        <div id="line-prev" class="text-xs sm:text-sm font-mono text-slate-600 min-h-[20px] select-none"></div>
         <div id="line-current" class="text-xl sm:text-3xl font-mono font-semibold leading-relaxed tracking-wide break-words"></div>
+        <div id="line-next" class="text-xs sm:text-sm font-mono text-slate-500 min-h-[20px] select-none"></div>
+      </div>
 
-        <!-- Upcoming Line -->
-        <div id="line-next" class="text-sm sm:text-base font-mono text-slate-500 min-h-[24px] select-none"></div>
-
-        <!-- Hidden Input for Desktop + Mobile Soft Keyboard -->
+      <!-- Visible, Unmissable Active Typing Input Box -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+          <span>Active Typing Box (auto-advances when line finishes)</span>
+          <span id="char-progress" class="font-mono text-sky-400">0 / 0 chars</span>
+        </div>
         <input
-          id="hidden-input"
+          id="typing-input"
           type="text"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          class="opacity-0 absolute inset-0 w-full h-full cursor-text"
+          placeholder="Click here and start typing the highlighted lyrics above..."
+          class="w-full bg-slate-950 border-2 border-sky-500/60 focus:border-sky-400 rounded-xl px-4 py-3.5 text-base sm:text-xl font-mono text-white placeholder-slate-500 focus:outline-none shadow-lg shadow-sky-500/10"
         />
       </div>
 
-      <!-- Quick Practice Drill Banner (if user has weak keys) -->
+      <!-- Quick Practice Drill Banner -->
       <div id="studio-improver-tip" class="hidden flex-wrap items-center justify-between gap-3 bg-violet-500/10 border border-violet-500/30 rounded-xl px-4 py-3">
         <div class="text-xs text-violet-200">
           <span class="font-bold">Smart Progress Improver:</span> Your most missed keys are <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.
@@ -304,7 +323,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
-            <span id="prof-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Active Learner</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Active Learner</span>
           </div>
           <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login with Mobile OTP or Email to sync your stats permanently</p>
         </div>
@@ -325,7 +344,7 @@
       <div class="glass-card rounded-2xl p-4">
         <span class="text-xs text-slate-400">Personal Best Speed</span>
         <div id="prof-best-wpm" class="text-3xl font-extrabold text-sky-400 font-mono mt-1">0 WPM</div>
-        <span id="prof-wpm-trend" class="text-[11px] text-emerald-400 mt-1 block">Keep typing to set record</span>
+        <span class="text-[11px] text-emerald-400 mt-1 block">Keep typing to set record</span>
       </div>
       <div class="glass-card rounded-2xl p-4">
         <span class="text-xs text-slate-400">Average Accuracy</span>
@@ -346,7 +365,6 @@
 
     <!-- Progress Improver & Weak-Key Analyzer -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Weak Key Heatmap & Custom Drill Generator -->
       <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -358,16 +376,13 @@
           </button>
         </div>
 
-        <div id="weak-keys-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="weak-keys-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1"></div>
 
         <div id="improver-advice" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
           Complete at least 1 song in the Typing Studio to unlock personalized finger-placement tips and custom weak-key drills.
         </div>
       </div>
 
-      <!-- Recent Typing Sessions & WPM History -->
       <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -377,9 +392,7 @@
           <button onclick="clearUserHistory()" class="text-[11px] text-slate-500 hover:text-rose-400">Reset Stats</button>
         </div>
 
-        <div id="session-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="session-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
@@ -395,13 +408,11 @@
         <p class="text-xs text-slate-400 mt-1">Sign in via Mobile OTP or Email to unlock your personal Progress Improver.</p>
       </div>
 
-      <!-- Auth Tabs -->
       <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
         <button onclick="setAuthTab('otp')" id="tab-otp" class="py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Mobile OTP (+91)</button>
         <button onclick="setAuthTab('email')" id="tab-email" class="py-1.5 rounded-lg text-xs font-bold text-slate-400">Name & Email</button>
       </div>
 
-      <!-- Mobile OTP Form -->
       <div id="form-otp" class="space-y-3">
         <div>
           <label class="text-xs text-slate-300 font-medium block mb-1">Your Name</label>
@@ -427,7 +438,6 @@
         </button>
       </div>
 
-      <!-- Email Form -->
       <div id="form-email" class="hidden space-y-3">
         <div>
           <label class="text-xs text-slate-300 font-medium block mb-1">Full Name</label>
@@ -445,7 +455,7 @@
   </div>
 
   <script>
-    // 1. Curated Indian & Global Songs Database (Embed-Verified YouTube IDs)
+    // 1. Universal & Indian Songs Catalog (Searchable by Title, Artist, Language & Speed)
     const SONGS = [
       {
         id: 'kesariya',
@@ -464,6 +474,54 @@
         ]
       },
       {
+        id: 'tumhiho',
+        title: 'Tum Hi Ho (Aashiqui 2)',
+        artist: 'Arijit Singh • Mithoon',
+        lang: 'Hindi',
+        tag: 'BEGINNER',
+        targetWpm: 32,
+        ytId: 'Umqb9KENgmk',
+        nativeKeys: ['त', 'ु', 'म', 'ह', 'ी', 'ो', 'अ', 'ब', 'ज', 'ि', 'ं', 'द', 'ग'],
+        lines: [
+          { roman: 'Hum tere bin ab reh nahi sakte', native: 'हम तेरे बिन अब रह नहीं सकते', missing: 'Hum tere bin ab ___ nahi sakte' },
+          { roman: 'Tere bina kya wajood mera', native: 'तेरे बिना क्या वजूद मेरा', missing: 'Tere bina kya ______ mera' },
+          { roman: 'Kyunki tum hi ho ab tum hi ho', native: 'क्योंकि तुम ही हो अब तुम ही हो', missing: 'Kyunki tum hi ho ab ___ hi ho' },
+          { roman: 'Zindagi ab tum hi ho', native: 'ज़िन्दगी अब तुम ही हो', missing: 'Zindagi ab ___ hi ho' }
+        ]
+      },
+      {
+        id: 'husn',
+        title: 'Husn (Insta Trending)',
+        artist: 'Anuv Jain',
+        lang: 'Hindi',
+        tag: 'BEGINNER',
+        targetWpm: 36,
+        ytId: 'gJLVT_THnog',
+        nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
+        lines: [
+          { roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
+          { roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
+          { roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
+          { roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
+        ]
+      },
+      {
+        id: 'namastute',
+        title: 'Namastute (Desi Hip-Hop)',
+        artist: 'Seedhe Maut',
+        lang: 'Hindi',
+        tag: 'PRO RAP',
+        targetWpm: 72,
+        ytId: 'h4bM7C8X8C8',
+        nativeKeys: ['न', 'म', 'स', '्', 'त', 'ु', 'े', 'क', 'र', 'ो', 'भा', 'ई'],
+        lines: [
+          { roman: 'Namastute namastute bhai log ko namastute', native: 'नमस्तुते नमस्तुते भाई लोग को नमस्तुते', missing: 'Namastute _________ bhai log ko namastute' },
+          { roman: 'Kalam chale tez jaise chalti hai bullet train', native: 'कलम चले तेज़ जैसे चलती है बुलेट ट्रेन', missing: 'Kalam chale tez jaise ______ hai bullet train' },
+          { roman: 'Seedhe Maut baj raha hai har ek gali mein', native: 'सीधे मौत बज रहा है हर एक गली में', missing: 'Seedhe Maut baj raha hai har ek ____ mein' },
+          { roman: 'Haath upar karo jab beat gire floor pe', native: 'हाथ ऊपर करो जब बीट गिरे फ्लोर पे', missing: 'Haath upar karo jab ____ gire floor pe' }
+        ]
+      },
+      {
         id: 'tauba',
         title: 'Tauba Tauba (Viral Reel)',
         artist: 'Karan Aujla • Bad Newz',
@@ -477,22 +535,6 @@
           { roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' },
           { roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' },
           { roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }
-        ]
-      },
-      {
-        id: 'husn',
-        title: 'Husn (Insta Trending)',
-        artist: 'Anuv Jain',
-        lang: 'Hindi',
-        tag: 'INSTA TRENDING',
-        targetWpm: 38,
-        ytId: 'gJLVT_THnog',
-        nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
-        lines: [
-          { roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
-          { roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
-          { roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
-          { roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
         ]
       },
       {
@@ -548,7 +590,7 @@
         title: 'Blinding Lights (Global Classic)',
         artist: 'The Weeknd',
         lang: 'English',
-        tag: 'TOP SPEED',
+        tag: 'PRO SPEED',
         targetWpm: 65,
         ytId: '4NRXx6U8ABQ',
         nativeKeys: [],
@@ -561,9 +603,11 @@
       }
     ];
 
-    // 2. App & User Progress State (Persisted in LocalStorage)
+    // 2. App & User Progress State
     let currentSong = SONGS[0];
-    let currentFilter = 'all';
+    let currentLangFilter = 'all';
+    let currentSpeedFilter = 'all';
+    let searchQuery = '';
     let gameMode = 'full';     // 'full' | 'missing'
     let scriptMode = 'roman';  // 'roman' | 'native'
     let loopLine = false;
@@ -598,33 +642,14 @@
       updateAuthUI();
     }
 
-    // 3. Render Song Cards
-    function renderSongCards() {
-      const container = document.getElementById('song-cards');
-      const filtered = currentFilter === 'all' ? SONGS : SONGS.filter(s => s.lang === currentFilter);
-      container.innerHTML = filtered.map(song => {
-        const active = song.id === currentSong.id;
-        return `
-          <button onclick="selectSong('${song.id}')"
-            class="text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
-              active
-                ? 'bg-sky-500/15 border-sky-400/60 shadow-md shadow-sky-500/10'
-                : 'bg-slate-950/80 border-slate-800/90 hover:border-slate-700'
-            }">
-            <div class="min-w-0">
-              <div class="font-bold text-xs sm:text-sm text-white truncate">${song.title}</div>
-              <div class="text-[11px] text-slate-400 truncate">${song.lang} • ${song.targetWpm} WPM</div>
-            </div>
-            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">
-              ${song.tag}
-            </span>
-          </button>
-        `;
-      }).join('');
+    // 3. Search & Multi-Filter Engine (Song + Artist + Language + Typing Speed)
+    function handleCatalogSearch() {
+      searchQuery = document.getElementById('song-search-input').value.trim().toLowerCase();
+      renderSongCards();
     }
 
     function filterLanguage(lang) {
-      currentFilter = lang;
+      currentLangFilter = lang;
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const isMatch = btn.dataset.lang === lang;
         btn.className = `lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
@@ -634,18 +659,90 @@
       renderSongCards();
     }
 
+    function filterSpeed(speedTier) {
+      currentSpeedFilter = speedTier;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        const isMatch = btn.dataset.speed === speedTier;
+        btn.className = `speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition ${
+          isMatch ? 'bg-violet-600 text-white' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+        }`;
+      });
+      renderSongCards();
+    }
+
+    function matchesSpeedTier(wpm, tier) {
+      if (tier === 'all') return true;
+      if (tier === 'beginner') return wpm < 40;
+      if (tier === 'intermediate') return wpm >= 40 && wpm <= 55;
+      if (tier === 'pro') return wpm > 55;
+      return true;
+    }
+
+    function renderSongCards() {
+      const container = document.getElementById('song-cards');
+      const filtered = SONGS.filter(s => {
+        const langOk = currentLangFilter === 'all' || s.lang === currentLangFilter;
+        const speedOk = matchesSpeedTier(s.targetWpm, currentSpeedFilter);
+        const queryOk = !searchQuery ||
+          s.title.toLowerCase().includes(searchQuery) ||
+          s.artist.toLowerCase().includes(searchQuery) ||
+          s.lang.toLowerCase().includes(searchQuery) ||
+          s.tag.toLowerCase().includes(searchQuery);
+        return langOk && speedOk && queryOk;
+      });
+
+      document.getElementById('catalog-count').textContent = `Showing ${filtered.length} track${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">No catalog song matched "<strong class="text-white">${searchQuery}</strong>" with current filters.</span>
+            <button onclick="searchOnYouTubePopup()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              Find "${searchQuery || 'Song'}" on YouTube ↗
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(song => {
+        const active = song.id === currentSong.id;
+        return `
+          <button onclick="selectSong('${song.id}')"
+            class="text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
+              active
+                ? 'bg-sky-500/15 border-sky-400/60 shadow-md shadow-sky-500/10'
+                : 'bg-slate-950/85 border-slate-800/90 hover:border-slate-700'
+            }">
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-white truncate">${song.title}</div>
+              <div class="text-[11px] text-slate-400 truncate">${song.artist} • ${song.lang}</div>
+            </div>
+            <div class="shrink-0 text-right">
+              <span class="block text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">
+                ${song.targetWpm} WPM
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function searchOnYouTubePopup() {
+      const q = document.getElementById('song-search-input').value.trim() || currentSong.title;
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' lyrics')}`, '_blank', 'noopener');
+    }
+
     // 4. Select Song & Update Standard YouTube Embed
     function selectSong(songId) {
       const found = SONGS.find(s => s.id === songId);
       if (!found) return;
       currentSong = found;
 
-      // Update YouTube Iframe cleanly (no Error 153)
       const iframe = document.getElementById('yt-iframe');
       iframe.src = `https://www.youtube.com/embed/${currentSong.ytId}?rel=0&modestbranding=1`;
       document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${currentSong.ytId}`;
 
-      // Update Song Info
       document.getElementById('song-lang-badge').textContent = currentSong.lang.toUpperCase();
       document.getElementById('song-tag-badge').textContent = currentSong.tag;
       document.getElementById('song-target-wpm').textContent = `Target: ${currentSong.targetWpm} WPM`;
@@ -655,6 +752,7 @@
       renderSongCards();
       updateNativeHelperBar();
       restartSong();
+      focusTypingInput();
     }
 
     function loadCustomYouTube() {
@@ -686,6 +784,7 @@
         mode === 'missing' ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white'
       }`;
       restartSong();
+      focusTypingInput();
     }
 
     function setScriptMode(script) {
@@ -698,6 +797,7 @@
       }`;
       updateNativeHelperBar();
       restartSong();
+      focusTypingInput();
     }
 
     function updateNativeHelperBar() {
@@ -719,7 +819,7 @@
     }
 
     function insertNativeChar(ch) {
-      const inp = document.getElementById('hidden-input');
+      const inp = document.getElementById('typing-input');
       inp.value += ch;
       handleTypingInput();
       inp.focus();
@@ -751,9 +851,10 @@
       totalKeystrokes = 0;
       correctKeystrokes = 0;
       streak = 0;
-      document.getElementById('hidden-input').value = '';
+      const inp = document.getElementById('typing-input');
+      if (inp) inp.value = '';
       document.getElementById('result-banner').classList.add('hidden');
-      document.getElementById('arena-status').textContent = 'Ready — Start typing the highlighted line below';
+      document.getElementById('arena-status').textContent = 'Ready — Type the highlighted line inside the input box below';
       updateStatsUI();
       renderLyrics();
     }
@@ -775,7 +876,7 @@
 
         if (typed === undefined) {
           if (i === typedText.length) {
-            html += `<span class="border-b-2 border-sky-400 text-white bg-sky-500/15 px-0.5 rounded-sm caret-blink">${expected === ' ' ? '&nbsp;' : expected}</span>`;
+            html += `<span class="border-b-2 border-sky-400 text-white bg-sky-500/20 px-0.5 rounded-sm caret-blink">${expected === ' ' ? '&nbsp;' : expected}</span>`;
           } else {
             html += `<span class="text-slate-400">${expected}</span>`;
           }
@@ -788,16 +889,18 @@
 
       currEl.innerHTML = html;
       document.getElementById('stat-line').textContent = `${lineIndex + 1}/${currentSong.lines.length}`;
+      document.getElementById('char-progress').textContent = `${typedText.length} / ${target.length} chars`;
     }
 
     function focusTypingInput() {
-      document.getElementById('hidden-input').focus();
+      const inp = document.getElementById('typing-input');
+      if (inp) inp.focus();
     }
 
-    document.getElementById('hidden-input').addEventListener('input', handleTypingInput);
+    document.getElementById('typing-input').addEventListener('input', handleTypingInput);
 
     function handleTypingInput() {
-      const inp = document.getElementById('hidden-input');
+      const inp = document.getElementById('typing-input');
       const val = inp.value;
       const target = getTargetLineText(lineIndex);
 
@@ -806,7 +909,6 @@
         document.getElementById('arena-status').textContent = 'Typing live... keep your rhythm steady!';
       }
 
-      // Track newly typed character accuracy & weak keys
       if (val.length > typedText.length) {
         const newIdx = val.length - 1;
         const typedChar = val[newIdx];
@@ -828,7 +930,6 @@
       typedText = val;
       updateStatsUI();
 
-      // Check Line Completion
       if (typedText.length >= target.length) {
         if (loopLine) {
           typedText = '';
@@ -861,7 +962,6 @@
       const { wpm, acc } = updateStatsUI();
       document.getElementById('arena-status').textContent = 'Completed! Check your score below.';
 
-      // Record progress to User State
       if (wpm > userState.bestWpm) userState.bestWpm = wpm;
       userState.songsCompleted += 1;
       userState.todayCount += 1;
@@ -872,10 +972,9 @@
         acc,
         date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      if (userState.history.length > 20) userState.history.pop();
+      if (userState.history.length > 25) userState.history.pop();
       saveUserState();
 
-      // Show Result Banner
       document.getElementById('res-title').textContent = `${currentSong.title} — ${wpm} WPM!`;
       document.getElementById('res-summary').textContent = `Accuracy: ${acc}% • Personal Best: ${userState.bestWpm} WPM • Saved to Profile & Progress Tracker.`;
       document.getElementById('result-banner').classList.remove('hidden');
@@ -919,7 +1018,7 @@
         ytId: currentSong.ytId,
         nativeKeys: [],
         lines: [
-          { roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm`, native: `${k1}${k2}${k1} ${k2}${k1}${k2} steady rhythm`, missing: `${k1}${k2}${k1} steady rhythm` },
+          { roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm`, native: `${k1}${k2}${k1} steady rhythm`, missing: `${k1}${k2}${k1} steady rhythm` },
           { roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, native: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, missing: `karo abhyas achhi speed` },
           { roman: `${k1}${k4}${k2}${k3} ${k3}${k2}${k4}${k1} clean fingers zero mistakes`, native: `${k1}${k4}${k2}${k3} clean fingers zero mistakes`, missing: `clean fingers zero mistakes` }
         ]
@@ -967,7 +1066,6 @@
         : 100;
       document.getElementById('prof-avg-acc').textContent = `${avgAcc}%`;
 
-      // Render Weak Keys Heatmap
       const weakGrid = document.getElementById('weak-keys-grid');
       const sortedWeak = getTopWeakKeys(12);
       if (sortedWeak.length === 0) {
@@ -986,7 +1084,6 @@
         `;
       }
 
-      // Render Session History
       const histList = document.getElementById('session-history-list');
       if (userState.history.length === 0) {
         histList.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center">No completed tracks yet. Finish your first song in the Studio!</div>`;
