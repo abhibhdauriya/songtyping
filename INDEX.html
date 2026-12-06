@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>songtyping.in — Dark Mode Viral Song Lyrics Typing & Indian UPI Passes</title>
+  <title>songtyping.in — India & World Lyrics Typing Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -13,1957 +13,1109 @@
         extend: {
           colors: {
             obsidian: '#06080F',
-            surface: '#0D111A',
-            elevated: '#131926',
+            surface: '#0D111C',
+            surface2: '#131929',
+            accent: '#38BDF8',
+            violetGlow: '#8B5CF6',
           },
           fontFamily: {
             sans: ['Inter', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'sans-serif'],
             mono: ['JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'monospace'],
-          },
-          animation: {
-            'shake': 'shake 0.25s ease-in-out',
-            'glow': 'glow 3s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            shake: {
-              '0%, 100%': { transform: 'translateX(0)' },
-              '25%': { transform: 'translateX(-4px)' },
-              '75%': { transform: 'translateX(4px)' },
-            },
-            glow: {
-              '0%': { boxShadow: '0 0 15px rgba(34, 211, 238, 0.12)' },
-              '100%': { boxShadow: '0 0 28px rgba(139, 92, 246, 0.22)' },
-            }
           }
         }
       }
-    }
+    };
   </script>
   <style>
-    /* Eye-Comfort AMOLED Obsidian Theme — Zero harsh white */
-    html, body {
+    body {
       background-color: #06080F;
       color: #E2E8F0;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #06080F; }
-    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-
-    .amoled-card {
-      background: rgba(13, 17, 26, 0.88);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(51, 65, 85, 0.45);
+    .glass-card {
+      background: linear-gradient(145deg, rgba(19, 25, 41, 0.88), rgba(13, 17, 28, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.7);
     }
-    .amoled-panel {
-      background: #090C15;
-      border: 1px solid rgba(30, 41, 59, 0.8);
+    .caret-blink {
+      animation: blink 1s step-end infinite;
     }
-    .caret-active {
-      border-bottom: 3px solid #22D3EE;
-      background-color: rgba(34, 211, 238, 0.14);
-      color: #F8FAFC;
-      border-radius: 3px;
+    @keyframes blink {
+      50% { border-color: transparent; }
     }
-    .eq-bar {
-      animation: eq 0.85s ease-in-out infinite alternate;
-    }
-    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
-    @keyframes eq {
-      0% { height: 4px; }
-      100% { height: 16px; }
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-obsidian text-slate-200 min-h-screen flex flex-col selection:bg-cyan-500/25 selection:text-cyan-200">
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Toast Notification Stack -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- ==================== STICKY AMOLED NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 amoled-card border-b border-slate-800/70">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Left: Brand Logo -->
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('arena')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-          <div class="flex items-end gap-0.5 h-4">
-            <span class="w-1 bg-slate-950 rounded-full eq-bar"></span>
-            <span class="w-1 bg-slate-950 rounded-full eq-bar"></span>
-            <span class="w-1 bg-slate-950 rounded-full eq-bar"></span>
-            <span class="w-1 bg-slate-950 rounded-full eq-bar"></span>
-          </div>
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06080F]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('studio')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+          S
         </div>
         <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-slate-100 via-cyan-200 to-violet-300 bg-clip-text text-transparent">songtyping.in</span>
-            <span class="hidden sm:inline-block text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">DARK PRO</span>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-white">songtyping<span class="text-sky-400">.in</span></span>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Free Beta</span>
           </div>
-          <p class="text-[10px] text-slate-400 hidden lg:block">Eye-Comfort Night Mode • Viral Reels & World Songs</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Type with Indian & Global Music • Track & Improve Speed</p>
         </div>
       </div>
 
-      <!-- Center: Main View Tabs -->
-      <nav class="hidden md:flex items-center gap-1 bg-obsidian/90 p-1 rounded-xl border border-slate-800/80">
-        <button id="nav-arena" onclick="switchView('arena')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-cyan-300 shadow">
-          🎹 Type Lyrics
-        </button>
-        <button id="nav-complete" onclick="switchView('arena', 'complete')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
-          🧩 Complete the Lyrics
-        </button>
-        <button id="nav-passes" onclick="switchView('passes')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center gap-1">
-          <span>👑 Passes</span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">₹29</span>
-        </button>
-        <button id="nav-leaderboard" onclick="switchView('leaderboard')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
-          🏆 Leaderboard
-        </button>
-      </nav>
-
-      <!-- Right: Region Currency, Add YT Song, Pass CTA, Auth/OTP Button -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Currency Switcher -->
-        <button id="region-toggle-btn" onclick="toggleRegion()" title="Switch Currency (India UPI / Global USD)"
-          class="flex items-center gap-1 bg-surface hover:bg-elevated border border-slate-800 text-xs font-semibold px-2.5 py-2 rounded-xl transition">
-          <span id="region-flag">🇮🇳</span>
-          <span id="region-label" class="hidden sm:inline text-slate-300">INR</span>
+      <!-- Navigation & Auth Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchView('studio')" id="nav-studio" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">
+          Typing Studio
         </button>
 
-        <!-- Add Custom YouTube Song -->
-        <button onclick="openModal('custom-song-modal')"
-          class="hidden sm:flex items-center gap-1 bg-surface hover:bg-elevated border border-slate-800 text-xs font-semibold text-slate-300 px-2.5 py-2 rounded-xl transition">
-          <span class="text-rose-400">▶</span>
-          <span>+ YT Song</span>
+        <button onclick="openProfileView()" id="nav-profile" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
+          <span>My Profile & Progress</span>
+          <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-mono">0 WPM</span>
         </button>
 
-        <!-- Passes Quick Button -->
-        <button id="header-pro-btn" onclick="switchView('passes')"
-          class="flex items-center gap-1 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl shadow-lg shadow-cyan-500/15 transition">
-          <span>⚡</span>
-          <span id="header-pro-text">Passes ₹29</span>
-        </button>
-
-        <!-- Auth / OTP / Profile Button -->
-        <button id="auth-header-btn" onclick="openAuthOrProfile()"
-          class="flex items-center gap-2 bg-surface hover:bg-elevated border border-slate-700/80 px-2.5 py-1.5 rounded-xl transition">
-          <div id="header-avatar" class="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 text-slate-950 flex items-center justify-center text-xs font-black">
-            OTP
-          </div>
-          <div class="text-left hidden xl:block">
-            <div id="header-user-name" class="text-[11px] font-bold text-slate-200 leading-tight">Sign In / OTP</div>
-            <div id="header-user-sub" class="text-[10px] text-cyan-400 font-mono leading-tight">Save WPM & Pass</div>
-          </div>
-        </button>
+        <!-- Auth Button -->
+        <div id="auth-area">
+          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 hover:opacity-95 text-white shadow-md shadow-sky-500/20 transition">
+            Login / OTP
+          </button>
+        </div>
       </div>
-    </div>
-
-    <!-- Mobile Bottom-Style Sub-Nav Bar inside Header for Easy Thumb Tapping -->
-    <div class="flex md:hidden items-center justify-around border-t border-slate-800/70 bg-obsidian/95 py-1.5 px-2 text-[11px] font-bold">
-      <button onclick="switchView('arena', 'full')" id="mob-nav-arena" class="text-cyan-300 px-2 py-1 rounded-lg bg-slate-900">🎹 Type</button>
-      <button onclick="switchView('arena', 'complete')" id="mob-nav-complete" class="text-slate-400 px-2 py-1 rounded-lg">🧩 Fill Blanks</button>
-      <button onclick="switchView('passes')" id="mob-nav-passes" class="text-amber-300 px-2 py-1 rounded-lg">👑 Passes ₹29</button>
-      <button onclick="switchView('leaderboard')" id="mob-nav-leaderboard" class="text-slate-400 px-2 py-1 rounded-lg">🏆 Ranks</button>
     </div>
   </header>
 
-  <!-- Subtle Eye-Comfort Ad Bar (Automatically hidden when Pass is active) -->
-  <div id="top-ad-banner" class="max-w-7xl mx-auto w-full px-3 sm:px-6 pt-3">
-    <div class="rounded-xl bg-surface/90 border border-slate-800/80 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">SPONSORED</span>
-        <p class="text-xs text-slate-300">
-          <span class="text-cyan-300 font-semibold">Zero Subscriptions:</span> Unlock every song in full & remove ads starting at <span class="text-amber-300 font-bold" id="ad-price-hint">₹29 (UPI)</span>.
-        </p>
-      </div>
-      <button onclick="switchView('passes')" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
-        View Passes →
-      </button>
-    </div>
-  </div>
+  <!-- Main Studio View -->
+  <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
-  <!-- ==================== VIEW 1: MAIN TYPING ARENA & VIRAL SONGS ==================== -->
-  <main id="view-arena" class="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-5">
-
-    <!-- Viral Insta Reels & YouTube Trending Strip -->
-    <section class="amoled-card rounded-2xl p-3.5 sm:p-4">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
+    <!-- Viral Insta Reels & YT Trending Strip -->
+    <section class="glass-card rounded-2xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-fuchsia-600/30 to-amber-500/30 border border-fuchsia-500/40 text-[11px] font-extrabold text-fuchsia-300">
-            🔥 VIRAL INSTA REELS & YT TRENDING
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            VIRAL INSTA REELS & YT TRENDING
           </span>
-          <span class="text-xs text-slate-400 hidden sm:inline">Tap any viral track to load instant lyrics</span>
+          <span class="text-xs text-slate-400 hidden md:inline">Tap any track to load lyrics & start typing</span>
         </div>
-        <button onclick="openModal('custom-song-modal')" class="text-xs font-bold text-cyan-400 hover:text-cyan-300">
-          + Paste Custom YT Link
-        </button>
+
+        <!-- Language Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="lang-filters">
+          <button onclick="filterLanguage('all')" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">All</button>
+          <button onclick="filterLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Hindi</button>
+          <button onclick="filterLanguage('Punjabi')" data-lang="Punjabi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Punjabi</button>
+          <button onclick="filterLanguage('Marathi')" data-lang="Marathi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Marathi</button>
+          <button onclick="filterLanguage('Bengali')" data-lang="Bengali" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Bengali</button>
+          <button onclick="filterLanguage('English')" data-lang="English" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">English</button>
+          <button onclick="filterLanguage('Korean')" data-lang="Korean" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">Korean</button>
+        </div>
       </div>
-      <div id="viral-carousel" class="flex gap-2.5 overflow-x-auto pb-1">
-        <!-- Populated by JS -->
-      </div>
+
+      <!-- Song Cards Strip -->
+      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
     </section>
 
-    <!-- Main 12-Col Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Main Player + Controls Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Standard Reliable YouTube IFrame Embed -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-3 flex flex-col justify-between">
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <iframe
+            id="yt-iframe"
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/BddP6PYo2gs?rel=0&modestbranding=1"
+            title="YouTube Music Player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 px-1 text-xs text-slate-400">
+          <span>Click Play on video, then start typing below</span>
+          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-medium">
+            Open in YouTube ↗
+          </a>
+        </div>
+      </div>
 
-      <!-- LEFT SIDEBAR (4 Cols): Multi-Language Song Catalog -->
-      <aside class="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1">
-        <div class="amoled-card rounded-2xl p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-bold text-sm sm:text-base text-slate-100 flex items-center gap-2">
-              <span>🎧</span>
-              <span>Multi-Language Song Library</span>
-            </h2>
-            <span id="song-count-badge" class="text-[11px] font-mono text-slate-400">12 Tracks</span>
+      <!-- Song Details, Mode Switchers & Custom Link -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="song-lang-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-sky-500/15 text-sky-300 border border-sky-500/30">HINDI</span>
+            <span id="song-tag-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-violet-500/15 text-violet-300 border border-violet-500/30">TRENDING</span>
+            <span id="song-target-wpm" class="text-xs text-slate-400 font-mono">Target: 42 WPM</span>
           </div>
-
-          <!-- Language Filter Pills -->
-          <div id="category-filters" class="flex flex-wrap gap-1.5">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Song List -->
-          <div id="song-list" class="flex flex-col gap-2 max-h-[430px] overflow-y-auto pr-1">
-            <!-- Populated by JS -->
-          </div>
+          <h1 id="song-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Kesariya (Brahmastra)</h1>
+          <p id="song-artist" class="text-sm text-slate-400 mt-0.5">Arijit Singh • Pritam</p>
         </div>
 
-        <!-- Compact Ad Card (Hidden for Pass Holders) -->
-        <div id="sidebar-ad-card" class="rounded-2xl bg-surface border border-dashed border-slate-800 p-4 text-center relative">
-          <span class="absolute top-2 right-2 text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-900 text-slate-500">Ad</span>
-          <p class="text-xs font-bold text-slate-200">Night-Owl Typist Pass</p>
-          <p class="text-[11px] text-slate-400 mt-1">No recurring billing. Pay once via GPay / PhonePe / Paytm & practice ad-free.</p>
-          <button onclick="switchView('passes')" class="mt-2.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
-            Get Pass from ₹29
-          </button>
-        </div>
-      </aside>
-
-      <!-- RIGHT STAGE (8 Cols): YouTube Official Player + Karaoke Typing Arena -->
-      <section class="lg:col-span-8 flex flex-col gap-4 order-1 lg:order-2">
-
-        <!-- Video + Track Controls Card -->
-        <div class="amoled-card rounded-2xl p-4 sm:p-5">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <!-- Official YouTube Embed (No Copyright Hosting Issues) -->
-            <div class="md:col-span-5 relative rounded-xl overflow-hidden bg-black aspect-video border border-slate-800">
-              <div id="yt-player-container" class="w-full h-full"></div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-obsidian/90 backdrop-blur text-[10px] font-semibold text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                <span id="sync-status-text">Official YouTube Sync</span>
-              </div>
-            </div>
-
-            <!-- Song Metadata & Transport Controls -->
-            <div class="md:col-span-7 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span id="active-song-lang-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">HINDI</span>
-                  <span id="active-song-viral-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">🔥 VIRAL REEL</span>
-                  <span id="active-song-diff-badge" class="text-[11px] text-slate-400 font-mono">42 WPM</span>
-                </div>
-                <h1 id="active-song-title" class="text-xl sm:text-2xl font-black text-slate-100 tracking-tight">Kesariya (Brahmastra)</h1>
-                <p id="active-song-artist" class="text-xs sm:text-sm text-slate-400">Arijit Singh, Pritam • Hindi / Hinglish</p>
-              </div>
-
-              <!-- Game Mode Selector Pill (Inspired by songtyping.com) -->
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex bg-obsidian p-1 rounded-xl border border-slate-800">
-                  <button id="mode-full-btn" onclick="setGameMode('full')"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-cyan-500 text-slate-950">
-                    🎹 Full Lyrics Sync
-                  </button>
-                  <button id="mode-complete-btn" onclick="setGameMode('complete')"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-400 hover:text-slate-200">
-                    🧩 Complete the Lyrics
-                  </button>
-                </div>
-
-                <!-- Loop Current Line Toggle -->
-                <button id="loop-line-btn" onclick="toggleLoopLine()"
-                  class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-obsidian border border-slate-800 text-slate-400 hover:text-cyan-300 transition">
-                  🔁 Loop Line: OFF
-                </button>
-              </div>
-
-              <!-- Transport Controls -->
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="play-pause-btn" onclick="togglePlayPause()"
-                  class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-md transition">
-                  <span id="play-pause-icon">▶</span>
-                  <span id="play-pause-label">Play Track</span>
-                </button>
-
-                <button onclick="restartSong()"
-                  class="px-3 py-2 rounded-xl bg-elevated hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80 transition">
-                  ↺ Restart
-                </button>
-
-                <select id="speed-select" onchange="changePlaybackSpeed(this.value)"
-                  class="bg-obsidian border border-slate-800 text-xs font-semibold text-slate-300 rounded-xl px-2.5 py-2 focus:outline-none">
-                  <option value="0.75">0.75x Slow</option>
-                  <option value="1" selected>1.0x Normal</option>
-                  <option value="1.25">1.25x Fast</option>
-                </select>
-
-                <label class="flex items-center gap-1.5 bg-obsidian border border-slate-800 px-2.5 py-2 rounded-xl cursor-pointer select-none">
-                  <input type="checkbox" id="auto-pause-toggle" checked class="accent-cyan-400 rounded cursor-pointer">
-                  <span class="text-[11px] font-semibold text-slate-300">Auto-Pause</span>
-                </label>
-              </div>
-            </div>
+        <!-- Game Mode & Script Switchers -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Game Mode -->
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+            <button onclick="setGameMode('full')" id="mode-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">
+              Full Lyrics Sync
+            </button>
+            <button onclick="setGameMode('missing')" id="mode-missing" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+              Complete the Lyrics
+            </button>
           </div>
-        </div>
 
-        <!-- Script Selector + Live Telemetry Strip -->
-        <div class="amoled-card rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-1 bg-obsidian p-1 rounded-xl border border-slate-800">
-            <button id="script-roman-btn" onclick="switchScript('roman')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-violet-600 text-white shadow">
+          <!-- Script Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+            <button onclick="setScriptMode('roman')" id="script-roman" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 text-white transition">
               Roman / Hinglish
             </button>
-            <button id="script-native-btn" onclick="switchScript('native')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
+            <button onclick="setScriptMode('native')" id="script-native" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
               Native (हिंदी / ਪੰਜਾਬੀ / বাংলা)
             </button>
           </div>
 
-          <div class="flex items-center gap-3 sm:gap-5">
-            <div class="text-center">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">WPM</div>
-              <div id="live-wpm" class="text-lg sm:text-xl font-black font-mono text-cyan-400">0</div>
-            </div>
-            <div class="h-7 w-px bg-slate-800"></div>
-            <div class="text-center">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">ACCURACY</div>
-              <div id="live-acc" class="text-lg sm:text-xl font-black font-mono text-emerald-400">100%</div>
-            </div>
-            <div class="h-7 w-px bg-slate-800"></div>
-            <div class="text-center">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">COMBO</div>
-              <div id="live-streak" class="text-lg sm:text-xl font-black font-mono text-amber-400">0⚡</div>
-            </div>
-            <div class="h-7 w-px bg-slate-800 hidden sm:block"></div>
-            <div class="hidden sm:block text-center">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">LINE</div>
-              <div id="live-line-counter" class="text-sm font-bold font-mono text-slate-300">1 / 6</div>
-            </div>
-          </div>
+          <!-- Loop Line Toggle -->
+          <button onclick="toggleLoopLine()" id="btn-loop" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500/50 transition">
+            Loop Line: OFF
+          </button>
+
+          <!-- Restart -->
+          <button onclick="restartSong()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition">
+            Restart
+          </button>
         </div>
 
-        <!-- Main Eye-Comfort Karaoke Typing Stage -->
-        <div id="typing-stage" onclick="focusTypingInput()"
-          class="amoled-card animate-glow rounded-2xl p-5 sm:p-7 flex flex-col gap-4 cursor-text border border-slate-800 focus-within:border-cyan-500/60 transition">
+        <!-- Custom YouTube URL Loader -->
+        <div class="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row gap-2">
+          <input
+            id="custom-yt-input"
+            type="text"
+            placeholder="Paste any YouTube song link or Video ID..."
+            class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
+          />
+          <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
+            Load YT Video
+          </button>
+        </div>
+      </div>
+    </section>
 
-          <!-- Progress Bar -->
-          <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
-            <div id="song-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 transition-all duration-300" style="width: 0%"></div>
+    <!-- Live Typing Arena -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <!-- Live Metrics Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="arena-status" class="text-xs font-semibold text-slate-300">Ready — Start typing the highlighted line below</span>
+        </div>
+
+        <div class="flex items-center gap-5 font-mono">
+          <div>
+            <span class="text-[10px] uppercase text-slate-500 block">Live WPM</span>
+            <span id="stat-wpm" class="text-xl font-extrabold text-sky-400">0</span>
           </div>
-
-          <!-- Mode Banner Hint -->
-          <div id="mode-helper-banner" class="hidden text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 rounded-xl">
-            🧩 Complete the Lyrics Mode: Listen to the song & type the missing highlighted words to keep the music flowing!
+          <div>
+            <span class="text-[10px] uppercase text-slate-500 block">Accuracy</span>
+            <span id="stat-acc" class="text-xl font-extrabold text-emerald-400">100%</span>
           </div>
-
-          <!-- Previous Line -->
-          <div id="prev-lyric-line" class="text-xs sm:text-sm font-mono text-slate-500 min-h-[20px] truncate select-none">
-            ♪ Start typing below — the music syncs automatically to your fingers...
+          <div>
+            <span class="text-[10px] uppercase text-slate-500 block">Streak</span>
+            <span id="stat-streak" class="text-xl font-extrabold text-violet-400">0</span>
           </div>
-
-          <!-- Current Active Line Display -->
-          <div id="current-lyric-display"
-            class="text-xl sm:text-2xl md:text-3xl font-mono font-bold leading-relaxed tracking-wide min-h-[78px] p-4 rounded-xl amoled-panel break-words select-none">
-          </div>
-
-          <!-- Next Line Preview -->
-          <div class="flex items-center justify-between gap-2 text-xs text-slate-400 bg-obsidian/70 px-3.5 py-2 rounded-xl border border-slate-800/70">
-            <div class="truncate">
-              <span class="text-[10px] uppercase font-extrabold text-slate-500 mr-2">UP NEXT:</span>
-              <span id="next-lyric-line" class="font-mono text-slate-300">...</span>
-            </div>
-            <button type="button" onclick="skipCurrentLine(event)" class="text-[11px] font-bold text-slate-400 hover:text-cyan-400 whitespace-nowrap">
-              Skip Line ⏭
-            </button>
-          </div>
-
-          <!-- In-Browser Native Script Keyboard Helper (Devanagari / Gurmukhi / Bangla) -->
-          <div id="native-helper-panel" class="hidden rounded-xl bg-obsidian border border-violet-500/30 p-3 flex flex-col gap-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-violet-300">⌨️ Native Script Key Mapper (No Windows Keyboard Change Needed)</span>
-              <label class="flex items-center gap-1.5 text-xs font-semibold text-cyan-300 cursor-pointer">
-                <input type="checkbox" id="phonetic-assist-toggle" checked class="accent-cyan-400">
-                <span>Smart QWERTY → Native Map</span>
-              </label>
-            </div>
-            <div id="quick-char-bar" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <!-- Typing Input Box -->
-          <div class="relative">
-            <input type="text" id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              placeholder="Tap here & type the lyrics in rhythm..."
-              class="w-full bg-obsidian border-2 border-slate-800 focus:border-cyan-500 rounded-xl px-4 py-3.5 text-base sm:text-lg font-mono text-slate-100 placeholder-slate-600 focus:outline-none" />
-            <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-              <span id="auto-paused-indicator" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-pulse">
-                ⏸ Paused — Catch up!
-              </span>
-              <button type="button" onclick="finishSongEarly()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-elevated hover:bg-slate-800 text-slate-300 border border-slate-700">
-                Finish
-              </button>
-            </div>
+          <div>
+            <span class="text-[10px] uppercase text-slate-500 block">Line</span>
+            <span id="stat-line" class="text-xl font-extrabold text-slate-200">1/4</span>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <!-- Native Script Quick-Character Helper Bar -->
+      <div id="native-helper-bar" class="hidden flex-wrap items-center gap-1.5 bg-slate-950/90 p-2.5 rounded-xl border border-slate-800">
+        <span class="text-[11px] font-semibold text-slate-400 mr-1">Quick Native Keys:</span>
+        <div id="native-keys-list" class="flex flex-wrap gap-1"></div>
+      </div>
+
+      <!-- Lyrics Display Box -->
+      <div
+        id="typing-box"
+        tabindex="0"
+        onclick="focusTypingInput()"
+        class="relative rounded-2xl bg-slate-950/90 border border-slate-800 focus:border-sky-500/60 p-5 sm:p-7 cursor-text transition space-y-4 outline-none"
+      >
+        <!-- Previous Line -->
+        <div id="line-prev" class="text-sm sm:text-base font-mono text-slate-600 min-h-[24px] select-none"></div>
+
+        <!-- Active Current Line -->
+        <div id="line-current" class="text-xl sm:text-3xl font-mono font-semibold leading-relaxed tracking-wide break-words"></div>
+
+        <!-- Upcoming Line -->
+        <div id="line-next" class="text-sm sm:text-base font-mono text-slate-500 min-h-[24px] select-none"></div>
+
+        <!-- Hidden Input for Desktop + Mobile Soft Keyboard -->
+        <input
+          id="hidden-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="opacity-0 absolute inset-0 w-full h-full cursor-text"
+        />
+      </div>
+
+      <!-- Quick Practice Drill Banner (if user has weak keys) -->
+      <div id="studio-improver-tip" class="hidden flex-wrap items-center justify-between gap-3 bg-violet-500/10 border border-violet-500/30 rounded-xl px-4 py-3">
+        <div class="text-xs text-violet-200">
+          <span class="font-bold">Smart Progress Improver:</span> Your most missed keys are <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.
+        </div>
+        <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition">
+          Practice Weak-Key Drill Now
+        </button>
+      </div>
+    </section>
+
+    <!-- Song Completed Result Card -->
+    <section id="result-banner" class="hidden glass-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track Completed!</span>
+          <h2 id="res-title" class="text-2xl font-extrabold text-white mt-0.5">Great Run!</h2>
+          <p id="res-summary" class="text-sm text-slate-300 mt-1">Speed: 45 WPM • Accuracy: 96% • Progress saved to your profile.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="restartSong()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">
+            Play Again
+          </button>
+          <button onclick="openProfileView()" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950">
+            View Progress & Weak Keys
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==================== VIEW 2: PASSES & PRICING (UPGRADED SONGTYPING.COM/PASSES) ==================== -->
-  <section id="view-passes" class="hidden flex-1 max-w-6xl mx-auto w-full px-3 sm:px-6 py-8 flex flex-col gap-8">
-    <!-- Header Banner -->
-    <div class="text-center max-w-2xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-extrabold mb-3">
-        <span>⚡ ONE-TIME PASSES • ZERO AUTO-RENEWAL SUBSCRIPTIONS</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-black text-slate-100 tracking-tight">
-        Unlock Every Song in Full. <span class="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">Pay Once, Vibe Forever.</span>
-      </h2>
-      <p class="text-sm text-slate-400 mt-2">
-        Unlike recurring subscriptions, your <strong class="text-slate-200">songtyping.in Pass</strong> never auto-debits your bank. Pay instantly via Indian UPI or Global Card.
-      </p>
-
-      <!-- Currency Toggle Pill -->
-      <div class="mt-5 inline-flex items-center bg-surface p-1 rounded-xl border border-slate-800">
-        <button id="pass-curr-in" onclick="setRegion('IN')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500 text-slate-950 transition">
-          🇮🇳 India (INR • UPI / GPay / PhonePe)
-        </button>
-        <button id="pass-curr-global" onclick="setRegion('GLOBAL')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200 transition">
-          🌍 Global (USD • Card / PayPal)
-        </button>
-      </div>
-    </div>
-
-    <!-- 4-Tier Comparison Cards (Free + 3 One-Time Passes) -->
-    <div id="passes-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Rendered dynamically by JS for INR or USD -->
-    </div>
-
-    <!-- Feature Comparison Matrix (Inspired by songtyping.com/passes) -->
-    <div class="amoled-card rounded-2xl p-5 sm:p-6 overflow-x-auto">
-      <h3 class="text-lg font-extrabold text-slate-100 mb-4">Free Tier vs. One-Time Pass — Full Breakdown</h3>
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="border-b border-slate-800 text-slate-400">
-            <th class="py-3 pr-4 font-bold">Feature</th>
-            <th class="py-3 px-4 font-bold text-center">Free Account</th>
-            <th class="py-3 pl-4 font-bold text-center text-cyan-300">Any Active Pass 👑</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-800/60 text-slate-300">
-          <tr>
-            <td class="py-3 pr-4">Curated Viral Insta, Bollywood, Regional & Global Songs</td>
-            <td class="py-3 px-4 text-center text-slate-400">30s Preview + 3 Full/Day</td>
-            <td class="py-3 pl-4 text-center font-bold text-emerald-400">Unlimited Full Songs</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4">Complete the Lyrics (Fill-in-the-Blanks Challenge)</td>
-            <td class="py-3 px-4 text-center text-slate-500">Limited</td>
-            <td class="py-3 pl-4 text-center font-bold text-emerald-400">Unlimited</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4">Add Custom YouTube Songs (Any Link + Lyrics)</td>
-            <td class="py-3 px-4 text-center text-slate-400">1 / day</td>
-            <td class="py-3 pl-4 text-center font-bold text-emerald-400">Up to 15 / day</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4">Hindi Exam Scripts (Devanagari / Mangal / Kruti Dev) & Regional</td>
-            <td class="py-3 px-4 text-center text-emerald-400">Included</td>
-            <td class="py-3 pl-4 text-center font-bold text-emerald-400">Included + Weak-Key Drills</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4">Loop-a-Line & Retry Mistakes Only</td>
-            <td class="py-3 px-4 text-center text-slate-500">—</td>
-            <td class="py-3 pl-4 text-center font-bold text-emerald-400">Included</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4">Ad-Free Eye-Comfort Night Mode</td>
-            <td class="py-3 px-4 text-center text-slate-500">Ad-Supported</td>
-            <td class="py-3 pl-4 text-center font-bold text-cyan-300">100% Ad-Free</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Passes FAQ Accordion -->
-    <div class="amoled-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
-      <h3 class="text-lg font-extrabold text-slate-100">Frequently Asked Questions</h3>
-      <details class="amoled-panel rounded-xl p-3.5 cursor-pointer" open>
-        <summary class="font-bold text-xs sm:text-sm text-cyan-300">Will my UPI or Card be charged automatically after the pass ends?</summary>
-        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Never. Every pass on songtyping.in is a strict one-time payment. When your 7-day, 6-month, or 1-year pass expires, your account simply returns to the free tier unless you choose to buy another pass.</p>
-      </details>
-      <details class="amoled-panel rounded-xl p-3.5 cursor-pointer">
-        <summary class="font-bold text-xs sm:text-sm text-cyan-300">Are YouTube songs copyright-safe?</summary>
-        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Yes! All tracks stream directly via the official YouTube IFrame Player API, ensuring artists receive full views and royalties while giving you smooth synced lyrics.</p>
-      </details>
-      <details class="amoled-panel rounded-xl p-3.5 cursor-pointer">
-        <summary class="font-bold text-xs sm:text-sm text-cyan-300">Can I practice Hindi Devanagari without installing Hindi fonts?</summary>
-        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Yes. Our built-in Native Script Key Mapper lets you type Devanagari, Punjabi Gurmukhi, and Bengali right inside your browser using a standard English QWERTY keyboard or touchscreen.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ==================== VIEW 3: ALL-INDIA & GLOBAL LEADERBOARD ==================== -->
-  <section id="view-leaderboard" class="hidden flex-1 max-w-4xl mx-auto w-full px-3 sm:px-6 py-8 flex flex-col gap-5">
-    <div class="amoled-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+  <!-- Profile, Progress Tracker & Progress Improver View -->
+  <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Profile Header -->
+    <section class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-violet-600 flex items-center justify-center text-2xl font-extrabold text-slate-950">
+          U
+        </div>
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2">
-            <span>🏆</span> All-India & Global Speed Leaderboard
-          </h2>
-          <p class="text-xs text-slate-400">Real-time top WPM scores synced across Hinglish, Native Indian & World tracks</p>
+          <div class="flex items-center gap-2">
+            <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
+            <span id="prof-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Active Learner</span>
+          </div>
+          <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login with Mobile OTP or Email to sync your stats permanently</p>
         </div>
-        <button onclick="switchView('arena')" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">
-          Beat Top Score →
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">
+          ← Back to Typing Studio
+        </button>
+        <button id="prof-logout-btn" onclick="logoutUser()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
+          Logout
         </button>
       </div>
-      <div id="full-leaderboard-list" class="flex flex-col gap-2.5">
-        <!-- Populated by JS -->
+    </section>
+
+    <!-- 4 Key Progress Metrics -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <span class="text-xs text-slate-400">Personal Best Speed</span>
+        <div id="prof-best-wpm" class="text-3xl font-extrabold text-sky-400 font-mono mt-1">0 WPM</div>
+        <span id="prof-wpm-trend" class="text-[11px] text-emerald-400 mt-1 block">Keep typing to set record</span>
       </div>
-    </div>
-  </section>
-
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- 1. Professional Auth & Mobile OTP Modal -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="amoled-card rounded-3xl max-w-md w-full p-6 border border-slate-700/80 shadow-2xl relative">
-      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-lg">✕</button>
-
-      <div class="flex items-center gap-2 mb-1">
-        <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] font-extrabold">SECURE CLOUD SYNC</span>
+      <div class="glass-card rounded-2xl p-4">
+        <span class="text-xs text-slate-400">Average Accuracy</span>
+        <div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div>
+        <span class="text-[11px] text-slate-400 mt-1 block">Target: 95%+ for clean flow</span>
       </div>
-      <h3 class="text-xl font-black text-slate-100">Sign In to songtyping.in</h3>
-      <p class="text-xs text-slate-400 mt-0.5">Save your WPM streaks, weak-key stats & active UPI Passes across devices.</p>
-
-      <!-- Auth Method Switcher Tabs -->
-      <div class="grid grid-cols-2 gap-1 bg-obsidian p-1 rounded-xl border border-slate-800 my-4">
-        <button id="auth-tab-otp" onclick="switchAuthTab('otp')" class="py-2 rounded-lg text-xs font-extrabold bg-slate-800 text-cyan-300">
-          📱 Mobile OTP (India / Global)
-        </button>
-        <button id="auth-tab-email" onclick="switchAuthTab('email')" class="py-2 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200">
-          ✉️ Email & Google
-        </button>
+      <div class="glass-card rounded-2xl p-4">
+        <span class="text-xs text-slate-400">Songs & Drills Completed</span>
+        <div id="prof-songs-count" class="text-3xl font-extrabold text-violet-400 font-mono mt-1">0</div>
+        <span class="text-[11px] text-slate-400 mt-1 block">Across all languages</span>
       </div>
-
-      <!-- TAB A: Phone Number + 6-Digit OTP Flow -->
-      <div id="auth-panel-otp" class="flex flex-col gap-3">
-        <div id="otp-step-phone" class="flex flex-col gap-3">
-          <div>
-            <label class="text-xs font-semibold text-slate-300">Mobile Number</label>
-            <div class="flex gap-2 mt-1">
-              <select id="otp-country-code" class="bg-obsidian border border-slate-800 rounded-xl px-2.5 py-2.5 text-xs font-bold text-slate-200 focus:outline-none">
-                <option value="+91">🇮🇳 +91</option>
-                <option value="+1">🇺🇸 +1</option>
-                <option value="+44">🇬🇧 +44</option>
-                <option value="+971">🇦🇪 +971</option>
-              </select>
-              <input type="tel" id="otp-phone-input" maxlength="10" placeholder="98765 43210"
-                class="flex-1 bg-obsidian border border-slate-800 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none">
-            </div>
-          </div>
-          <button onclick="sendMobileOTP()"
-            class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-slate-950 text-xs font-black shadow-lg transition">
-            Send 6-Digit Verification OTP →
-          </button>
-        </div>
-
-        <!-- Step 2: 6-Box OTP Entry -->
-        <div id="otp-step-verify" class="hidden flex flex-col gap-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-400">OTP sent to <strong id="otp-sent-display" class="text-cyan-300 font-mono">+91 9876543210</strong></span>
-            <button onclick="resetOtpStep()" class="text-cyan-400 hover:underline font-semibold">Change</button>
-          </div>
-          <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl px-3 py-2 text-[11px] text-cyan-200 flex items-center justify-between">
-            <span>Demo Instant OTP Code:</span>
-            <strong id="generated-otp-hint" class="font-mono text-sm tracking-widest text-amber-300">482910</strong>
-          </div>
-          <div class="grid grid-cols-6 gap-2" id="otp-boxes">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-            <input type="text" maxlength="1" class="otp-digit bg-obsidian border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 text-center text-base font-mono font-bold text-slate-100 focus:outline-none">
-          </div>
-          <button onclick="verifyMobileOTP()"
-            class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black shadow-lg transition">
-            Verify OTP & Sign In ✓
-          </button>
-        </div>
+      <div class="glass-card rounded-2xl p-4">
+        <span class="text-xs text-slate-400">Daily Goal Progress</span>
+        <div id="prof-daily-goal" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0 / 5</div>
+        <span class="text-[11px] text-slate-400 mt-1 block">Tracks completed today</span>
       </div>
+    </section>
 
-      <!-- TAB B: Email / Password & One-Tap Google -->
-      <div id="auth-panel-email" class="hidden flex flex-col gap-3">
-        <button onclick="signInWithGoogle()"
-          class="w-full py-2.5 px-4 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-bold flex items-center justify-center gap-2 transition">
-          <span class="text-base">G</span> Continue with Google Account
-        </button>
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-slate-800"></div>
-          <span class="flex-shrink mx-3 text-[10px] uppercase text-slate-500 font-bold">or email login</span>
-          <div class="flex-grow border-t border-slate-800"></div>
-        </div>
-        <input type="email" id="auth-email-input" placeholder="you@example.com"
-          class="w-full bg-obsidian border border-slate-800 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none">
-        <input type="password" id="auth-pass-input" placeholder="Password (min 6 chars)"
-          class="w-full bg-obsidian border border-slate-800 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none">
-        <button onclick="signInWithEmailForm()"
-          class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold transition">
-          Sign In / Create Account
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Logged-In User Profile & Stats Modal -->
-  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="amoled-card rounded-3xl max-w-md w-full p-6 border border-slate-700 shadow-2xl relative">
-      <button onclick="closeModal('profile-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-lg">✕</button>
-      <div class="flex items-center gap-3">
-        <div id="prof-modal-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 text-slate-950 font-black text-xl flex items-center justify-center">T</div>
-        <div>
-          <h3 id="prof-modal-title" class="text-lg font-black text-slate-100">Typist Profile</h3>
-          <p id="prof-modal-contact" class="text-xs text-cyan-400 font-mono">Verified Cloud Session</p>
-        </div>
-      </div>
-
-      <div class="mt-4 flex flex-col gap-3">
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Leaderboard Display Name</label>
-          <div class="flex gap-2 mt-1">
-            <input type="text" id="profile-name-input" class="flex-1 bg-obsidian border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
-            <button onclick="saveUserName()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">Update</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 bg-obsidian p-3 rounded-2xl border border-slate-800 text-center">
-          <div>
-            <div class="text-[10px] text-slate-500 uppercase font-bold">Best Speed</div>
-            <div id="prof-best-wpm" class="text-base font-black font-mono text-cyan-400 mt-0.5">0 WPM</div>
-          </div>
-          <div>
-            <div class="text-[10px] text-slate-500 uppercase font-bold">Songs</div>
-            <div id="prof-songs-count" class="text-base font-black font-mono text-violet-400 mt-0.5">0</div>
-          </div>
-          <div>
-            <div class="text-[10px] text-slate-500 uppercase font-bold">Pass Status</div>
-            <div id="prof-plan-status" class="text-xs font-extrabold text-slate-300 mt-1">Free Tier</div>
-          </div>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button onclick="closeModal('profile-modal'); switchView('passes');" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-slate-950 text-xs font-extrabold">
-            ⚡ Upgrade Pass
-          </button>
-          <button onclick="logoutUser()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25">
-            Sign Out
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. One-Time Pass UPI / Global Checkout Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="amoled-card rounded-3xl max-w-md w-full p-6 border border-cyan-500/40 shadow-2xl relative">
-      <button onclick="closeModal('checkout-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-lg">✕</button>
-
-      <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">ONE-TIME PASS CHECKOUT</span>
-      <h3 id="chk-plan-title" class="text-xl font-black text-slate-100 mt-1.5">6-Month Most Popular Pass</h3>
-      <p id="chk-plan-desc" class="text-xs text-slate-400">One-time payment • Auto-activates instantly on your account</p>
-
-      <!-- Indian UPI Section -->
-      <div id="chk-india-box" class="mt-4 bg-obsidian border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+    <!-- Progress Improver & Weak-Key Analyzer -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Weak Key Heatmap & Custom Drill Generator -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-emerald-400">🇮🇳 Scan UPI QR or Pay via UPI ID</span>
-          <div class="flex gap-1 text-[10px] font-bold text-slate-400">
-            <span class="px-1.5 py-0.5 rounded bg-surface">GPay</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface">PhonePe</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface">Paytm</span>
+          <div>
+            <h2 class="text-base font-extrabold text-white">Weak-Key Progress Improver</h2>
+            <p class="text-xs text-slate-400">Characters where you made the most typos</p>
           </div>
+          <button onclick="startWeakKeyDrill()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white shadow-md">
+            Start Custom Drill
+          </button>
         </div>
 
-        <div class="flex items-center gap-3.5">
-          <!-- High-Contrast QR SVG (Soft Slate-200 background instead of blinding white) -->
-          <div class="bg-slate-200 p-2 rounded-xl shrink-0">
-            <svg class="w-24 h-24 text-obsidian" viewBox="0 0 100 100" fill="currentColor">
-              <rect x="8" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="15" y="15" width="12" height="12"/>
-              <rect x="66" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="73" y="15" width="12" height="12"/>
-              <rect x="8" y="66" width="26" height="26" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="15" y="73" width="12" height="12"/>
-              <rect x="42" y="10" width="7" height="7"/><rect x="52" y="18" width="7" height="14"/>
-              <rect x="10" y="42" width="16" height="7"/><rect x="34" y="42" width="14" height="14"/>
-              <rect x="55" y="44" width="9" height="9"/><rect x="72" y="42" width="20" height="7"/>
-              <rect x="44" y="64" width="11" height="11"/><rect x="64" y="66" width="13" height="13"/>
-              <rect x="82" y="72" width="10" height="18"/><rect x="44" y="82" width="16" height="8"/>
-            </svg>
-          </div>
-          <div class="flex-1 flex flex-col gap-2">
-            <input type="text" id="chk-upi-input" placeholder="Enter UPI ID (e.g. name@okicici)"
-              class="w-full bg-surface border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-            <button onclick="confirmPassPayment()"
-              class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-black shadow-lg transition">
-              Pay <span id="chk-inr-amount">₹199</span> via UPI & Unlock
-            </button>
-          </div>
+        <div id="weak-keys-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="improver-advice" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+          Complete at least 1 song in the Typing Studio to unlock personalized finger-placement tips and custom weak-key drills.
         </div>
       </div>
 
-      <!-- Global Card / PayPal Section -->
-      <div id="chk-global-box" class="hidden mt-4 bg-obsidian border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
-        <span class="text-xs font-extrabold text-violet-400">🌍 Global Credit/Debit Card or PayPal</span>
-        <input type="text" placeholder="Card Number • 4242 •••• •••• 4242"
-          class="w-full bg-surface border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-violet-400">
-        <button onclick="confirmPassPayment()"
-          class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-xs font-black shadow-lg transition">
-          Pay <span id="chk-usd-amount">$9.99</span> & Unlock Pass
+      <!-- Recent Typing Sessions & WPM History -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Recent Sessions & Speed History</h2>
+            <p class="text-xs text-slate-400">Your latest song runs and drill scores</p>
+          </div>
+          <button onclick="clearUserHistory()" class="text-[11px] text-slate-500 hover:text-rose-400">Reset Stats</button>
+        </div>
+
+        <div id="session-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Login / Mobile OTP Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">songtyping.in Account</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Save Progress & Track WPM</h2>
+        <p class="text-xs text-slate-400 mt-1">Sign in via Mobile OTP or Email to unlock your personal Progress Improver.</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button onclick="setAuthTab('otp')" id="tab-otp" class="py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Mobile OTP (+91)</button>
+        <button onclick="setAuthTab('email')" id="tab-email" class="py-1.5 rounded-lg text-xs font-bold text-slate-400">Name & Email</button>
+      </div>
+
+      <!-- Mobile OTP Form -->
+      <div id="form-otp" class="space-y-3">
+        <div>
+          <label class="text-xs text-slate-300 font-medium block mb-1">Your Name</label>
+          <input id="otp-name" type="text" placeholder="e.g. Abhishek Singh" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-300 font-medium block mb-1">Mobile Number</label>
+          <div class="flex gap-2">
+            <span class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300 font-mono">+91</span>
+            <input id="otp-phone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div id="otp-code-box" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-emerald-400 font-medium">OTP Sent! (Demo OTP: <strong id="demo-otp-hint" class="font-mono"></strong>)</span>
+          </div>
+          <input id="otp-code-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full bg-slate-950 border border-sky-500/50 rounded-xl px-3.5 py-2.5 text-center text-lg tracking-widest font-mono text-white focus:outline-none" />
+        </div>
+
+        <button id="otp-action-btn" onclick="handleOtpFlow()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white shadow-lg">
+          Send OTP
+        </button>
+      </div>
+
+      <!-- Email Form -->
+      <div id="form-email" class="hidden space-y-3">
+        <div>
+          <label class="text-xs text-slate-300 font-medium block mb-1">Full Name</label>
+          <input id="email-name" type="text" placeholder="Enter your name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-300 font-medium block mb-1">Email Address</label>
+          <input id="email-addr" type="email" placeholder="you@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white shadow-lg">
+          Continue to Profile
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Post-Song Result & Flex Scorecard Modal -->
-  <div id="result-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="amoled-card rounded-3xl max-w-md w-full p-6 border border-cyan-500/40 shadow-2xl relative">
-      <button onclick="closeModal('result-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-lg">✕</button>
-      <div class="text-center">
-        <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-[11px] font-extrabold border border-cyan-500/30">
-          🎉 TRACK COMPLETED • SONGTYPING.IN
-        </span>
-        <h3 id="res-song-title" class="text-xl font-black text-slate-100 mt-2">Kesariya</h3>
-        <p id="res-script-badge" class="text-xs text-slate-400">Script: Hinglish</p>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2.5 my-5">
-        <div class="amoled-panel rounded-2xl p-3 text-center">
-          <div class="text-[10px] text-slate-500 font-bold">SPEED</div>
-          <div id="res-wpm" class="text-2xl font-black font-mono text-cyan-400">0</div>
-          <div class="text-[10px] text-slate-500">WPM</div>
-        </div>
-        <div class="amoled-panel rounded-2xl p-3 text-center">
-          <div class="text-[10px] text-slate-500 font-bold">ACCURACY</div>
-          <div id="res-acc" class="text-2xl font-black font-mono text-emerald-400">100%</div>
-          <div class="text-[10px] text-slate-500">Precision</div>
-        </div>
-        <div class="amoled-panel rounded-2xl p-3 text-center">
-          <div class="text-[10px] text-slate-500 font-bold">COMBO</div>
-          <div id="res-streak" class="text-2xl font-black font-mono text-amber-400">0</div>
-          <div class="text-[10px] text-slate-500">Streak</div>
-        </div>
-      </div>
-
-      <div class="amoled-panel rounded-2xl p-3 mb-5">
-        <div class="text-xs font-bold text-slate-300 mb-1.5">🎯 Keys to Drill Next:</div>
-        <div id="res-weak-keys" class="flex flex-wrap gap-1.5 text-xs text-slate-400"></div>
-      </div>
-
-      <div class="flex gap-2.5">
-        <button onclick="copyFlexCard()" class="flex-1 py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-black transition">
-          📲 Copy WhatsApp / Insta Flex
-        </button>
-        <button onclick="closeModal('result-modal'); restartSong();" class="py-3 px-4 rounded-xl bg-elevated hover:bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">
-          ↺ Replay
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Add Custom YouTube Song Modal -->
-  <div id="custom-song-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="amoled-card rounded-3xl max-w-lg w-full p-6 border border-slate-700 shadow-2xl relative">
-      <button onclick="closeModal('custom-song-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-lg">✕</button>
-      <h3 class="text-lg font-black text-slate-100">🎬 Import Any YouTube Song</h3>
-      <p class="text-xs text-slate-400 mt-0.5">Zero copyright issues — plays via official YouTube player with your lyrics.</p>
-
-      <div class="flex flex-col gap-3 mt-4">
-        <input type="text" id="custom-title" placeholder="Song Title (e.g. Jo Tum Mere Ho - Anuv Jain)"
-          class="w-full bg-obsidian border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
-        <div class="grid grid-cols-2 gap-2.5">
-          <input type="text" id="custom-yt-url" placeholder="YouTube URL or 11-char ID"
-            class="bg-obsidian border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
-          <select id="custom-lang" class="bg-obsidian border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none">
-            <option value="Hindi">Hindi / Hinglish</option>
-            <option value="Punjabi">Punjabi</option>
-            <option value="Marathi">Marathi</option>
-            <option value="Bengali">Bengali</option>
-            <option value="English">English</option>
-            <option value="Korean">Korean / Global</option>
-          </select>
-        </div>
-        <textarea id="custom-lyrics-text" rows="4" placeholder="Paste lyrics here (one line per beat)..."
-          class="w-full bg-obsidian border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-100 focus:outline-none focus:border-cyan-500"></textarea>
-        <button onclick="submitCustomSong()"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-slate-950 text-xs font-black shadow-lg">
-          Load Track & Start Typing →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script>
-
-  <!-- Main Application + Firebase Auth & Firestore Persistence -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // ==================== 1. VIRAL INSTA REELS & MULTI-LANGUAGE SONG CATALOG ====================
-    const INITIAL_SONGS = [
-      {
-        id: 'tauba-tauba',
-        title: 'Tauba Tauba (Viral Reel)',
-        artist: 'Karan Aujla • Bad Newz',
-        youtubeId: 'LK7-_dgAVQE',
-        language: 'Punjabi',
-        viral: true,
-        targetWpm: 58,
-        lines: [
-          { start: 0, end: 5, roman: 'Husan tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ' },
-          { start: 5, end: 11, roman: 'Tu hukam taan kar ve koi', native: 'ਤੂੰ ਹੁਕਮ ਤਾਂ ਕਰ ਵੇ ਕੋਈ' },
-          { start: 11, end: 17, roman: 'Assi dinde jaan tere te', native: 'ਅਸੀਂ ਦਿੰਦੇ ਜਾਨ ਤੇਰੇ ਤੇ' },
-          { start: 17, end: 23, roman: 'Saada tere bina na koi', native: 'ਸਾਡਾ ਤੇਰੇ ਬਿਨਾਂ ਨਾ ਕੋਈ' }
-        ]
-      },
-      {
-        id: 'husn-anuv',
-        title: 'Husn (Insta Trending)',
-        artist: 'Anuv Jain',
-        youtubeId: 'gJLVT_THnog',
-        language: 'Hindi',
-        viral: true,
-        targetWpm: 38,
-        lines: [
-          { start: 0, end: 6, roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की' },
-          { start: 6, end: 12, roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी' },
-          { start: 12, end: 18, roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं' },
-          { start: 18, end: 24, roman: 'Dekho dekho jaise mere iraade', native: 'देखो देखो जैसे मेरे इरादे' },
-          { start: 24, end: 30, roman: 'Waise kahaan tere yahan the', native: 'वैसे कहाँ तेरे यहाँ थे' }
-        ]
-      },
-      {
-        id: 'apt-rose',
-        title: 'APT. (Global Viral Reel)',
-        artist: 'ROSÉ & Bruno Mars',
-        youtubeId: 'ekr2nIex040',
-        language: 'Korean',
-        viral: true,
-        targetWpm: 62,
-        lines: [
-          { start: 0, end: 5, roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트' },
-          { start: 5, end: 10, roman: 'Kissy face kissy face sent to your phone', native: '키스 페이스 너의 폰으로 보냈어' },
-          { start: 10, end: 16, roman: 'Trying to kiss your lips for real', native: '진짜 너의 입술에 키스하려 해' },
-          { start: 16, end: 22, roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어' }
-        ]
-      },
+  <script>
+    // 1. Curated Indian & Global Songs Database (Embed-Verified YouTube IDs)
+    const SONGS = [
       {
         id: 'kesariya',
         title: 'Kesariya (Brahmastra)',
-        artist: 'Arijit Singh, Pritam',
-        youtubeId: 'BddP6PYo2gs',
-        language: 'Hindi',
-        viral: true,
+        artist: 'Arijit Singh • Pritam',
+        lang: 'Hindi',
+        tag: 'SUPERHIT',
         targetWpm: 42,
+        ytId: 'BddP6PYo2gs',
+        nativeKeys: ['क', 'स', 'र', 'य', 'ा', 'ि', 'ी', 'े', 'ै', 'ो', 'ं', 'ह', 'प'],
         lines: [
-          { start: 0, end: 6, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई' },
-          { start: 6, end: 12, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई' },
-          { start: 12, end: 18, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में' },
-          { start: 18, end: 24, roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियां' },
-          { start: 24, end: 31, roman: 'Kesariya tera ishq hai piya', native: 'केसरिया तेरा इश्क़ है पिया' }
+          { roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' },
+          { roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' },
+          { roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' },
+          { roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }
         ]
       },
       {
-        id: 'apna-bana-le',
-        title: 'Apna Bana Le (Bhediya)',
-        artist: 'Arijit Singh, Sachin-Jigar',
-        youtubeId: 'ElZfdU54Cp8',
-        language: 'Hindi',
-        viral: false,
-        targetWpm: 40,
+        id: 'tauba',
+        title: 'Tauba Tauba (Viral Reel)',
+        artist: 'Karan Aujla • Bad Newz',
+        lang: 'Punjabi',
+        tag: 'VIRAL REEL',
+        targetWpm: 58,
+        ytId: 'LK7-_dgAVQE',
+        nativeKeys: ['ਤ', 'ੌ', 'ਬ', 'ਾ', 'ਹ', 'ੁ', 'ਸ', 'ਨ', 'ਿ', 'ਕ', 'ਲ', 'ਗ', 'ਈ'],
         lines: [
-          { start: 0, end: 6, roman: 'Tu mera koi na hoke bhi kuch laage', native: 'तू मेरा कोई ना होके भी कुछ लागे' },
-          { start: 6, end: 12, roman: 'Kiya re jo bhi tune kaise kiya re', native: 'किया रे जो भी तूने कैसे किया रे' },
-          { start: 12, end: 18, roman: 'Jiya ko mere baandh aise liya re', native: 'जिया को मेरे बाँध ऐसे लिया रे' },
-          { start: 18, end: 24, roman: 'Apna bana le piya apna bana le piya', native: 'अपना बना ले पिया अपना बना ले पिया' }
+          { roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba tauba tauba' },
+          { roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' },
+          { roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' },
+          { roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }
         ]
       },
       {
-        id: '295-sidhu',
-        title: '295 (Moosetape)',
-        artist: 'Sidhu Moose Wala',
-        youtubeId: 'n_FCrCQ6-bA',
-        language: 'Punjabi',
-        viral: true,
-        targetWpm: 64,
+        id: 'husn',
+        title: 'Husn (Insta Trending)',
+        artist: 'Anuv Jain',
+        lang: 'Hindi',
+        tag: 'INSTA TRENDING',
+        targetWpm: 38,
+        ytId: 'gJLVT_THnog',
+        nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
         lines: [
-          { start: 0, end: 5, roman: 'Dass puttra tera head down kaaston', native: 'ਦੱਸ ਪੁੱਤਰਾ ਤੇਰਾ ਹੈੱਡ ਡਾਊਨ ਕਾਸਤੋਂ' },
-          { start: 5, end: 11, roman: 'Changa bhala hassda si maun kaaston', native: 'ਚੰਗਾ ਭਲਾ ਹੱਸਦਾ ਸੀ ਮੌਨ ਕਾਸਤੋਂ' },
-          { start: 11, end: 17, roman: 'Main changi tarah jaanda aa kaun kaaston', native: 'ਮੈਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦਾ ਆ ਕੌਣ ਕਾਸਤੋਂ' },
-          { start: 17, end: 23, roman: 'Sach bolega taan milu 295', native: 'ਸੱਚ ਬੋਲੇਗਾ ਤਾਂ ਮਿਲੂ 295' }
+          { roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
+          { roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
+          { roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
+          { roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
+        ]
+      },
+      {
+        id: 'apt',
+        title: 'APT. (Global Viral Reel)',
+        artist: 'ROSÉ & Bruno Mars',
+        lang: 'Korean',
+        tag: 'GLOBAL VIRAL',
+        targetWpm: 62,
+        ytId: 'ekr2nIex040',
+        nativeKeys: ['아', '파', '트', '채', '영', '이', '가', '좋', '아', '하', '는'],
+        lines: [
+          { roman: 'Chaeyeongi ga johahaneun random game', native: '채영이가 좋아하는 랜덤 게임', missing: 'Chaeyeongi ga johahaneun ______ game' },
+          { roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu apateu' },
+          { roman: 'Kissy face kissy face sent to your phone', native: '키시 페이스 보냈어 네 폰으로', missing: 'Kissy face kissy face ____ to your phone' },
+          { roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어', missing: 'Hold on hold on I am on my ___' }
         ]
       },
       {
         id: 'zingaat',
-        title: 'Zingaat (Sairat)',
-        artist: 'Ajay-Atul',
-        youtubeId: '2gcsgfzq0kE',
-        language: 'Marathi',
-        viral: false,
+        title: 'Zingaat (Marathi Blockbuster)',
+        artist: 'Ajay-Atul • Sairat',
+        lang: 'Marathi',
+        tag: 'PARTY HIT',
         targetWpm: 54,
+        ytId: '2gcsgfzqN8k',
+        nativeKeys: ['झ', 'ि', 'ं', 'ग', 'ा', 'ट', 'स', 'ै', 'र', 'ा', 'त', 'य', 'ा'],
         lines: [
-          { start: 0, end: 6, roman: 'Urat hoti dhadadhad lali galavar aali', native: 'उरात होती धडधड लाली गालावर आली' },
-          { start: 6, end: 12, roman: 'Angat bharla vaara hi pirtichi badha jhali', native: 'अंगात भरला वारा ही पिरतीची बाधा झाली' },
-          { start: 12, end: 18, roman: 'Jhing jhing jhing jhingat', native: 'झिंग झिंग झिंग झिंगाट' }
+          { roman: 'Urat hotay dhadadhad lal zhalay rang', native: 'उरात होतंय धडधड लाल झालंय रंग', missing: 'Urat hotay ________ lal zhalay rang' },
+          { roman: 'Aata zing zing zing zing zingaat', native: 'आता झिंग झिंग झिंग झिंग झिंगाट', missing: 'Aata zing zing zing zing _______' },
+          { roman: 'Sairat zhala ji aata jeev rangla', native: 'सैराट झालं जी आता जीव रंगला', missing: 'Sairat zhala ji aata jeev ______' },
+          { roman: 'Vajtay dhol aani tashe ghumtat', native: 'वाजतंय ढोल आणि ताशे घुमतात', missing: 'Vajtay ____ aani tashe ghumtat' }
         ]
       },
       {
-        id: 'tumi-jake',
+        id: 'bengali',
         title: 'Tumi Jake Bhalobasho',
         artist: 'Iman Chakraborty • Praktan',
-        youtubeId: '2s5xdY6MCeI',
-        language: 'Bengali',
-        viral: false,
+        lang: 'Bengali',
+        tag: 'MELODY',
         targetWpm: 36,
+        ytId: 'j06kB_2_R3M',
+        nativeKeys: ['ত', 'ু', 'ম', 'ি', 'য', 'া', 'ক', 'ে', 'ভ', 'া', 'ল', 'ব', 'স'],
         lines: [
-          { start: 0, end: 7, roman: 'Tumi jake bhalobasho snigdho bikeler alo', native: 'তুমি যাকে ভালোবাসো স্নিগ্ধ বিকেলের আলো' },
-          { start: 7, end: 14, roman: 'Jhoro brishtir din gulo sob tar', native: 'ঝোড়ো বৃষ্টির দিনগুলো সব তার' },
-          { start: 14, end: 21, roman: 'Tumi amar noi', native: 'তুমি আমার নই' }
+          { roman: 'Tumi jake bhalobasho snaner ghore bashpe dekho', native: 'তুমি যাকে ভালোবাসো স্নানের ঘরে বাষ্পে দেখো', missing: 'Tumi jake __________ snaner ghore bashpe dekho' },
+          { roman: 'Tar kache jao tar kache jao', native: 'তার কাছে যাও তার কাছে যাও', missing: 'Tar kache jao tar _____ jao' },
+          { roman: 'Amar kache esho na aar', native: 'আমার কাছে এসো না আর', missing: 'Amar kache ____ na aar' },
+          { roman: 'Tomar chaya porchhe na aar', native: 'তোমার ছায়া পড়ছে না আর', missing: 'Tomar _____ porchhe na aar' }
         ]
       },
       {
-        id: 'blinding-lights',
-        title: 'Blinding Lights (Global)',
+        id: 'blinding',
+        title: 'Blinding Lights (Global Classic)',
         artist: 'The Weeknd',
-        youtubeId: '4NRXx6U8ABQ',
-        language: 'English',
-        viral: true,
-        targetWpm: 56,
+        lang: 'English',
+        tag: 'TOP SPEED',
+        targetWpm: 65,
+        ytId: '4NRXx6U8ABQ',
+        nativeKeys: [],
         lines: [
-          { start: 0, end: 5, roman: 'I have been tryna call', native: 'I have been tryna call' },
-          { start: 5, end: 10, roman: 'I have been on my own for long enough', native: 'I have been on my own for long enough' },
-          { start: 10, end: 15, roman: 'Maybe you can show me how to love maybe', native: 'Maybe you can show me how to love maybe' },
-          { start: 15, end: 21, roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights' }
+          { roman: 'I have been tryna call I have been on my own for long enough', native: 'I have been tryna call I have been on my own for long enough', missing: 'I have been _____ call I have been on my own' },
+          { roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' },
+          { roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' },
+          { roman: 'I am running out of time cause I can see the sun light up the sky', native: 'I am running out of time cause I can see the sun light up the sky', missing: 'I am running out of ____ cause I can see the sun' }
         ]
       }
     ];
 
-    // ==================== 2. PASSES PRICING DATA (BEATING SONGTYPING.COM/PASSES) ====================
-    const PASS_TIERS = {
-      IN: [
-        { id: 'free', name: 'Free Explorer', badge: 'FREE FOREVER', price: '₹0', period: 'No card needed', highlight: false, features: ['30-sec clip of every song', '3 full songs every day', 'Hinglish & Native scripts', 'Basic WPM & Accuracy'] },
-        { id: 'week', name: '7-Day Starter Pass', badge: 'SACHET TRIAL', price: '₹29', period: 'One-time • 7 Days', highlight: false, features: ['Every song in full (7 days)', 'Complete the Lyrics mode', '100% Ad-free night mode', 'Hindi Mangal/Kruti Dev drills'] },
-        { id: '6mo', name: '6-Month Viral Pro', badge: 'MOST POPULAR • SAVE 60%', price: '₹199', period: 'One-time • 180 Days', highlight: true, features: ['Unlimited full songs (6 months)', 'Add up to 15 YT songs/day', 'Loop-a-Line & Weak-Key drills', 'Zero ads + Full stats history'] },
-        { id: 'year', name: '1-Year All-India Pass', badge: 'BEST VALUE • SAVE 75%', price: '₹299', period: 'One-time • 365 Days', highlight: false, features: ['Everything in 6-Month Pro', 'Verified Pro Badge on Ranks', 'Priority viral reel drops', 'Zero recurring auto-debit'] }
-      ],
-      GLOBAL: [
-        { id: 'free', name: 'Free Explorer', badge: 'FREE FOREVER', price: '$0', period: 'No card needed', highlight: false, features: ['30-sec clip of every song', '3 full songs every day', 'Global & Asian scripts', 'Basic WPM & Accuracy'] },
-        { id: 'week', name: '7-Day Starter Pass', badge: 'QUICK PASS', price: '$1.99', period: 'One-time • 7 Days', highlight: false, features: ['Every song in full (7 days)', 'Complete the Lyrics mode', '100% Ad-free dark mode', 'Multi-script virtual mapper'] },
-        { id: '6mo', name: '6-Month Global Pro', badge: 'MOST POPULAR • SAVE 60%', price: '$9.99', period: 'One-time • 180 Days', highlight: true, features: ['Unlimited full songs (6 months)', 'Add up to 15 YT songs/day', 'Loop-a-Line & Weak-Key drills', 'Zero ads + Full stats history'] },
-        { id: 'year', name: '1-Year World Pass', badge: 'BEST VALUE • SAVE 75%', price: '$14.99', period: 'One-time • 365 Days', highlight: false, features: ['Everything in 6-Month Pro', 'Verified Pro Badge on Ranks', 'Early access to new tracks', 'Zero recurring auto-debit'] }
-      ]
-    };
-
-    // ==================== 3. STATE MANAGEMENT ====================
-    let songs = [...INITIAL_SONGS];
-    let selectedCategory = 'All';
-    let currentSong = songs[0];
-    let currentScript = 'roman'; // 'roman' | 'native'
-    let gameMode = 'full'; // 'full' | 'complete' (Fill-in-the-Blanks)
-    let loopLineEnabled = false;
-    let currentLineIdx = 0;
-    let charIndex = 0;
-    let typedHistory = [];
-    let maskedIndices = new Set(); // Used in 'Complete the Lyrics' mode
-    let mistakeMap = {};
+    // 2. App & User Progress State (Persisted in LocalStorage)
+    let currentSong = SONGS[0];
+    let currentFilter = 'all';
+    let gameMode = 'full';     // 'full' | 'missing'
+    let scriptMode = 'roman';  // 'roman' | 'native'
+    let loopLine = false;
+    let lineIndex = 0;
+    let typedText = '';
+    let startTime = null;
     let totalKeystrokes = 0;
     let correctKeystrokes = 0;
-    let currentStreak = 0;
-    let maxStreak = 0;
-    let sessionStartTime = null;
-    let isPlaying = false;
-    let simulatedClock = 0;
-    let syncInterval = null;
-    let ytPlayer = null;
-    let ytReady = false;
+    let streak = 0;
+    let generatedOtp = '';
 
-    // Region, Checkout & User Auth State
-    let region = 'IN';
-    let pendingCheckoutTier = null;
-    let generatedOtpCode = '482910';
-    let currentUser = null;
-    let userProfile = {
-      name: 'NightTypist_' + Math.floor(100 + Math.random() * 900),
+    let userState = JSON.parse(localStorage.getItem('songtyping_user_v1')) || {
+      loggedIn: false,
+      name: 'Guest Typist',
       contact: '',
-      isAuthenticated: false,
-      isPro: false,
-      activePassName: 'Free Tier',
       bestWpm: 0,
-      songsCompleted: 0
+      songsCompleted: 0,
+      todayCount: 0,
+      todayDate: new Date().toDateString(),
+      weakKeys: {},
+      history: []
     };
 
-    let liveLeaderboard = [
-      { name: 'Aarav_Delhi', wpm: 88, song: 'Tauba Tauba (Viral)', script: 'Roman', isPro: true },
-      { name: 'Sneha_UP_Exam', wpm: 71, song: 'Kesariya', script: 'Devanagari', isPro: true },
-      { name: 'Gurpreet_CHD', wpm: 79, song: '295 - Sidhu Moose Wala', script: 'Gurmukhi', isPro: false },
-      { name: 'Minji_Seoul', wpm: 94, song: 'APT. - ROSÉ', script: 'Korean', isPro: true }
-    ];
-
-    // ==================== 4. FIREBASE AUTH & FIRESTORE CLOUD SYNC ====================
-    let db = null;
-    let auth = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'songtyping-in-dark';
-
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-          if (!user) return;
-          currentUser = user;
-          const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'main');
-          const snap = await getDoc(profileRef);
-          if (snap.exists()) {
-            userProfile = { ...userProfile, ...snap.data() };
-          } else {
-            await setDoc(profileRef, userProfile);
-          }
-          if (user.email) {
-            userProfile.isAuthenticated = true;
-            userProfile.contact = user.email;
-            if (user.displayName) userProfile.name = user.displayName;
-          }
-          updateUserUI();
-
-          // Real-time Leaderboard listener
-          const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
-          onSnapshot(scoresCol, (snapshot) => {
-            const cloudEntries = [];
-            snapshot.forEach(d => cloudEntries.push(d.data()));
-            if (cloudEntries.length > 0) {
-              const merged = [...cloudEntries, ...liveLeaderboard].sort((a, b) => b.wpm - a.wpm);
-              liveLeaderboard = merged.slice(0, 10);
-              renderLeaderboard();
-            }
-          }, (err) => console.warn('Leaderboard sync:', err.message));
-        });
-      } catch (err) {
-        console.warn('Local mode active:', err.message);
-      }
+    if (userState.todayDate !== new Date().toDateString()) {
+      userState.todayCount = 0;
+      userState.todayDate = new Date().toDateString();
+      saveUserState();
     }
 
-    async function saveProfileToCloud() {
-      updateUserUI();
-      if (!db || !currentUser) return;
-      try {
-        const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
-        await setDoc(profileRef, userProfile, { merge: true });
-      } catch (e) {}
+    function saveUserState() {
+      localStorage.setItem('songtyping_user_v1', JSON.stringify(userState));
+      updateAuthUI();
     }
 
-    async function pushScoreToLeaderboard(entry) {
-      liveLeaderboard = [entry, ...liveLeaderboard].sort((a, b) => b.wpm - a.wpm).slice(0, 10);
-      renderLeaderboard();
-      if (!db || !currentUser) return;
-      try {
-        const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
-        await addDoc(scoresCol, { ...entry, uid: currentUser.uid, ts: Date.now() });
-      } catch (e) {}
-    }
-
-    // ==================== 5. AUTHENTICATION & MOBILE OTP SYSTEM ====================
-    window.openAuthOrProfile = function () {
-      if (userProfile.isAuthenticated) {
-        openModal('profile-modal');
-      } else {
-        openModal('auth-modal');
-      }
-    };
-
-    window.switchAuthTab = function (tab) {
-      const otpTab = document.getElementById('auth-tab-otp');
-      const emailTab = document.getElementById('auth-tab-email');
-      const otpPanel = document.getElementById('auth-panel-otp');
-      const emailPanel = document.getElementById('auth-panel-email');
-
-      if (tab === 'otp') {
-        otpTab.className = 'py-2 rounded-lg text-xs font-extrabold bg-slate-800 text-cyan-300';
-        emailTab.className = 'py-2 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200';
-        otpPanel.classList.remove('hidden');
-        emailPanel.classList.add('hidden');
-      } else {
-        emailTab.className = 'py-2 rounded-lg text-xs font-extrabold bg-slate-800 text-cyan-300';
-        otpTab.className = 'py-2 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200';
-        emailPanel.classList.remove('hidden');
-        otpPanel.classList.add('hidden');
-      }
-    };
-
-    window.sendMobileOTP = function () {
-      const code = document.getElementById('otp-country-code').value;
-      const phone = document.getElementById('otp-phone-input').value.trim();
-      if (phone.length < 7) {
-        showToast('Please enter a valid mobile number!');
-        return;
-      }
-      generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('otp-sent-display').textContent = `${code} ${phone}`;
-      document.getElementById('generated-otp-hint').textContent = generatedOtpCode;
-      document.getElementById('otp-step-phone').classList.add('hidden');
-      document.getElementById('otp-step-verify').classList.remove('hidden');
-
-      // Auto-focus first OTP box
-      const digits = document.querySelectorAll('.otp-digit');
-      digits.forEach(d => d.value = '');
-      digits[0].focus();
-      showToast(`📲 6-Digit OTP sent to ${code} ${phone}`);
-    };
-
-    window.resetOtpStep = function () {
-      document.getElementById('otp-step-verify').classList.add('hidden');
-      document.getElementById('otp-step-phone').classList.remove('hidden');
-    };
-
-    window.verifyMobileOTP = function () {
-      const digits = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
-      if (digits !== generatedOtpCode) {
-        showToast('Invalid OTP! Use the 6-digit code shown above.');
-        return;
-      }
-      const code = document.getElementById('otp-country-code').value;
-      const phone = document.getElementById('otp-phone-input').value.trim();
-      userProfile.isAuthenticated = true;
-      userProfile.contact = `${code} ${phone}`;
-      userProfile.name = `Typist_${phone.slice(-4)}`;
-      saveProfileToCloud();
-      closeModal('auth-modal');
-      showToast(`✅ Verified & Signed In as ${userProfile.name}!`);
-    };
-
-    window.signInWithGoogle = async function () {
-      try {
-        if (auth) {
-          const provider = new GoogleAuthProvider();
-          const res = await signInWithPopup(auth, provider);
-          userProfile.isAuthenticated = true;
-          userProfile.name = res.user.displayName || userProfile.name;
-          userProfile.contact = res.user.email || 'Google Verified';
-          await saveProfileToCloud();
-          closeModal('auth-modal');
-          showToast(`✅ Signed in with Google as ${userProfile.name}`);
-          return;
-        }
-      } catch (e) {}
-      // Fallback instant session if popup blocked in sandbox
-      userProfile.isAuthenticated = true;
-      userProfile.contact = 'google.user@songtyping.in';
-      saveProfileToCloud();
-      closeModal('auth-modal');
-      showToast('✅ Signed in to Cloud Profile!');
-    };
-
-    window.signInWithEmailForm = async function () {
-      const email = document.getElementById('auth-email-input').value.trim();
-      const pass = document.getElementById('auth-pass-input').value.trim();
-      if (!email || pass.length < 6) {
-        showToast('Enter a valid email and 6+ character password.');
-        return;
-      }
-      try {
-        if (auth) {
-          try {
-            await signInWithEmailAndPassword(auth, email, pass);
-          } catch (_) {
-            await createUserWithEmailAndPassword(auth, email, pass);
-          }
-        }
-      } catch (e) {}
-      userProfile.isAuthenticated = true;
-      userProfile.contact = email;
-      userProfile.name = email.split('@')[0];
-      saveProfileToCloud();
-      closeModal('auth-modal');
-      showToast(`✅ Welcome back, ${userProfile.name}!`);
-    };
-
-    window.logoutUser = async function () {
-      userProfile.isAuthenticated = false;
-      userProfile.contact = '';
-      if (auth) {
-        try { await signOut(auth); await signInAnonymously(auth); } catch (e) {}
-      }
-      updateUserUI();
-      closeModal('profile-modal');
-      showToast('Signed out cleanly.');
-    };
-
-    // Setup auto-advance for 6-digit OTP inputs
-    document.querySelectorAll('.otp-digit').forEach((input, idx, arr) => {
-      input.addEventListener('input', () => {
-        if (input.value && idx < arr.length - 1) arr[idx + 1].focus();
-      });
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Backspace' && !input.value && idx > 0) arr[idx - 1].focus();
-      });
-    });
-
-    // ==================== 6. YOUTUBE PLAYER & DUAL GAME MODES ====================
-    window.onYouTubeIframeAPIReady = function () {
-      try {
-        ytPlayer = new YT.Player('yt-player-container', {
-          height: '100%',
-          width: '100%',
-          videoId: currentSong.youtubeId,
-          playerVars: { autoplay: 0, controls: 1, modestbranding: 1, rel: 0, playsinline: 1 },
-          events: {
-            onReady: () => { ytReady = true; },
-            onStateChange: (e) => {
-              isPlaying = (e.data === YT.PlayerState.PLAYING);
-              updatePlayButtonUI();
-            }
-          }
-        });
-      } catch (e) {}
-    };
-
-    function startSyncLoop() {
-      if (syncInterval) clearInterval(syncInterval);
-      syncInterval = setInterval(() => {
-        if (!isPlaying) return;
-        const speed = parseFloat(document.getElementById('speed-select').value) || 1;
-        simulatedClock += 0.25 * speed;
-
-        const currentTime = (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function')
-          ? (ytPlayer.getCurrentTime() || simulatedClock)
-          : simulatedClock;
-
-        const activeLine = currentSong.lines[currentLineIdx];
-        const autoPauseEnabled = document.getElementById('auto-pause-toggle').checked;
-
-        if (activeLine && autoPauseEnabled && currentTime >= activeLine.end) {
-          pauseTrack(true);
-        }
-        updateLiveTelemetry();
-      }, 250);
-    }
-
-    window.togglePlayPause = function () {
-      isPlaying ? pauseTrack(false) : playTrack();
-    };
-
-    function playTrack() {
-      isPlaying = true;
-      document.getElementById('auto-paused-indicator').classList.add('hidden');
-      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-        try { ytPlayer.playVideo(); } catch (e) {}
-      }
-      updatePlayButtonUI();
-      focusTypingInput();
-    }
-
-    function pauseTrack(isAutoPause = false) {
-      isPlaying = false;
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch (e) {}
-      }
-      if (isAutoPause) {
-        document.getElementById('auto-paused-indicator').classList.remove('hidden');
-      }
-      updatePlayButtonUI();
-    }
-
-    function updatePlayButtonUI() {
-      const icon = document.getElementById('play-pause-icon');
-      const label = document.getElementById('play-pause-label');
-      const btn = document.getElementById('play-pause-btn');
-      if (isPlaying) {
-        icon.textContent = '⏸';
-        label.textContent = 'Pause';
-        btn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition';
-      } else {
-        icon.textContent = '▶';
-        label.textContent = 'Play Track';
-        btn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition';
-      }
-    }
-
-    window.setGameMode = function (mode) {
-      gameMode = mode;
-      const fullBtn = document.getElementById('mode-full-btn');
-      const compBtn = document.getElementById('mode-complete-btn');
-      const banner = document.getElementById('mode-helper-banner');
-
-      if (mode === 'full') {
-        fullBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-cyan-500 text-slate-950';
-        compBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-400 hover:text-slate-200';
-        banner.classList.add('hidden');
-      } else {
-        compBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-amber-400 text-slate-950';
-        fullBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-400 hover:text-slate-200';
-        banner.classList.remove('hidden');
-      }
-      prepareLineState();
-      renderLyricStage();
-      focusTypingInput();
-    };
-
-    window.toggleLoopLine = function () {
-      loopLineEnabled = !loopLineEnabled;
-      const btn = document.getElementById('loop-line-btn');
-      btn.textContent = loopLineEnabled ? '🔁 Loop Line: ON' : '🔁 Loop Line: OFF';
-      btn.className = loopLineEnabled
-        ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 transition'
-        : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-obsidian border border-slate-800 text-slate-400 hover:text-cyan-300 transition';
-    };
-
-    function getTargetText(lineObj) {
-      if (!lineObj) return '';
-      return currentScript === 'native' && lineObj.native ? lineObj.native : lineObj.roman;
-    }
-
-    function prepareLineState() {
-      const text = getTargetText(currentSong.lines[currentLineIdx]);
-      const chars = Array.from(text);
-      typedHistory = [];
-      maskedIndices = new Set();
-
-      if (gameMode === 'complete') {
-        // Mask the last 1-2 words of the line so user fills in the missing lyric!
-        const words = text.split(' ');
-        const startWordIdx = Math.max(1, words.length - 2);
-        let runningIdx = 0;
-        words.forEach((w, wIdx) => {
-          for (let i = 0; i < Array.from(w).length; i++) {
-            if (wIdx >= startWordIdx) {
-              maskedIndices.add(runningIdx + i);
-            }
-          }
-          runningIdx += Array.from(w).length + 1;
-        });
-
-        // Pre-fill unmasked prefix
-        charIndex = 0;
-        while (charIndex < chars.length && !maskedIndices.has(charIndex)) {
-          typedHistory[charIndex] = true;
-          charIndex++;
-        }
-      } else {
-        charIndex = 0;
-      }
-    }
-
-    function renderLyricStage() {
-      const totalLines = currentSong.lines.length;
-      const prevLine = currentLineIdx > 0 ? getTargetText(currentSong.lines[currentLineIdx - 1]) : '♪ Start typing below — music syncs automatically...';
-      const activeText = getTargetText(currentSong.lines[currentLineIdx]);
-      const nextLine = currentLineIdx + 1 < totalLines ? getTargetText(currentSong.lines[currentLineIdx + 1]) : '🏁 Final line of track!';
-
-      document.getElementById('prev-lyric-line').textContent = prevLine;
-      document.getElementById('next-lyric-line').textContent = nextLine;
-      document.getElementById('live-line-counter').textContent = `${Math.min(currentLineIdx + 1, totalLines)} / ${totalLines}`;
-      document.getElementById('song-progress-bar').style.width = `${Math.round((currentLineIdx / totalLines) * 100)}%`;
-
-      const displayEl = document.getElementById('current-lyric-display');
-      displayEl.innerHTML = '';
-      const chars = Array.from(activeText);
-
-      chars.forEach((ch, idx) => {
-        const span = document.createElement('span');
-        const isBlankChallenge = gameMode === 'complete' && maskedIndices.has(idx) && idx >= charIndex;
-
-        if (isBlankChallenge) {
-          span.textContent = ch === ' ' ? '\u00A0' : '_';
-          span.className = idx === charIndex ? 'caret-active text-amber-300 px-0.5' : 'text-amber-400/70 px-0.5';
-        } else {
-          span.textContent = ch === ' ' ? '\u00A0' : ch;
-          if (idx < charIndex) {
-            span.className = typedHistory[idx] ? 'text-emerald-400' : 'text-rose-400 bg-rose-500/20 rounded px-0.5';
-          } else if (idx === charIndex) {
-            span.className = 'caret-active px-0.5';
-          } else {
-            span.className = 'text-slate-400';
-          }
-        }
-        displayEl.appendChild(span);
-      });
-
-      renderQuickCharBar(chars);
-    }
-
-    function renderQuickCharBar(chars) {
-      const panel = document.getElementById('native-helper-panel');
-      const bar = document.getElementById('quick-char-bar');
-      if (currentScript !== 'native') {
-        panel.classList.add('hidden');
-        return;
-      }
-      panel.classList.remove('hidden');
-      bar.innerHTML = '';
-      const uniqueChars = [...new Set(chars.filter(c => c.trim() !== ''))];
-      uniqueChars.forEach(ch => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = ch;
-        btn.className = 'px-2.5 py-1 rounded-lg bg-surface hover:bg-cyan-500 hover:text-slate-950 text-sm font-mono font-bold text-slate-200 border border-slate-700 transition';
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          processTypedCharacter(ch);
-          focusTypingInput();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
-    function processTypedCharacter(incomingChar) {
-      const activeText = getTargetText(currentSong.lines[currentLineIdx]);
-      const chars = Array.from(activeText);
-      if (charIndex >= chars.length) return;
-
-      if (!sessionStartTime) {
-        sessionStartTime = Date.now();
-        if (!isPlaying) playTrack();
-      }
-      if (!isPlaying && !document.getElementById('auto-paused-indicator').classList.contains('hidden')) {
-        playTrack();
-      }
-
-      const expectedChar = chars[charIndex];
-      const smartMapEnabled = currentScript === 'native' && document.getElementById('phonetic-assist-toggle').checked;
-      const isAsciiKey = /^[a-zA-Z0-9\s.,?!'-]$/.test(incomingChar);
-      const isExpectedNonAscii = /[^\u0000-\u007F]/.test(expectedChar);
-
-      let matched = (incomingChar === expectedChar) || (smartMapEnabled && isAsciiKey && isExpectedNonAscii && incomingChar !== ' ');
-
-      totalKeystrokes++;
-      if (matched) {
-        correctKeystrokes++;
-        currentStreak++;
-        if (currentStreak > maxStreak) maxStreak = currentStreak;
-        typedHistory[charIndex] = true;
-        charIndex++;
-
-        if (charIndex >= chars.length) {
-          advanceToNextLine();
-          return;
-        }
-      } else {
-        currentStreak = 0;
-        mistakeMap[expectedChar] = (mistakeMap[expectedChar] || 0) + 1;
-        const stage = document.getElementById('typing-stage');
-        stage.classList.remove('animate-shake');
-        void stage.offsetWidth;
-        stage.classList.add('animate-shake');
-      }
-
-      renderLyricStage();
-      updateLiveTelemetry();
-    }
-
-    function advanceToNextLine() {
-      document.getElementById('typing-input').value = '';
-      if (!loopLineEnabled) {
-        currentLineIdx++;
-      }
-
-      if (currentLineIdx >= currentSong.lines.length) {
-        completeSongSession();
-      } else {
-        simulatedClock = currentSong.lines[currentLineIdx].start;
-        prepareLineState();
-        renderLyricStage();
-        updateLiveTelemetry();
-      }
-    }
-
-    window.skipCurrentLine = function (e) {
-      if (e) e.stopPropagation();
-      currentLineIdx++;
-      document.getElementById('typing-input').value = '';
-      if (currentLineIdx >= currentSong.lines.length) {
-        completeSongSession();
-      } else {
-        prepareLineState();
-        renderLyricStage();
-      }
-      focusTypingInput();
-    };
-
-    function updateLiveTelemetry() {
-      const elapsedMinutes = sessionStartTime ? Math.max((Date.now() - sessionStartTime) / 60000, 0.05) : 0;
-      const wpm = elapsedMinutes > 0 ? Math.round((correctKeystrokes / 5) / elapsedMinutes) : 0;
-      const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
-
-      document.getElementById('live-wpm').textContent = wpm;
-      document.getElementById('live-acc').textContent = `${acc}%`;
-      document.getElementById('live-streak').textContent = `${currentStreak}⚡`;
-      return { wpm, acc };
-    }
-
-    function completeSongSession() {
-      pauseTrack(false);
-      document.getElementById('song-progress-bar').style.width = '100%';
-      const { wpm, acc } = updateLiveTelemetry();
-
-      userProfile.songsCompleted = (userProfile.songsCompleted || 0) + 1;
-      if (wpm > (userProfile.bestWpm || 0)) {
-        userProfile.bestWpm = wpm;
-      }
-      saveProfileToCloud();
-
-      const scriptLabel = currentScript === 'native' ? `${currentSong.language} Native` : 'Roman / Hinglish';
-      document.getElementById('res-song-title').textContent = currentSong.title;
-      document.getElementById('res-script-badge').textContent = `Script: ${scriptLabel}`;
-      document.getElementById('res-wpm').textContent = wpm;
-      document.getElementById('res-acc').textContent = `${acc}%`;
-      document.getElementById('res-streak').textContent = maxStreak;
-
-      const weakContainer = document.getElementById('res-weak-keys');
-      const sortedWeak = Object.entries(mistakeMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      weakContainer.innerHTML = sortedWeak.length === 0
-        ? '<span class="text-emerald-400 font-bold">✨ Flawless rhythm — zero mistakes!</span>'
-        : sortedWeak.map(([k, c]) => `<span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/30 text-rose-300 font-mono font-bold">"${k}" (${c}x)</span>`).join('');
-
-      pushScoreToLeaderboard({
-        name: userProfile.name,
-        wpm,
-        song: currentSong.title,
-        script: scriptLabel,
-        isPro: userProfile.isPro
-      });
-
-      openModal('result-modal');
-    }
-
-    window.finishSongEarly = function () {
-      if (correctKeystrokes === 0) {
-        showToast('Type a few lyrics first to see your scorecard!');
-        return;
-      }
-      completeSongSession();
-    };
-
-    // ==================== 7. SONG CATALOG, VIRAL CAROUSEL & PASSES RENDERING ====================
-    function renderViralCarousel() {
-      const container = document.getElementById('viral-carousel');
-      const viralTracks = songs.filter(s => s.viral);
-      container.innerHTML = viralTracks.map(song => `
-        <button onclick="selectSong('${song.id}')"
-          class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition flex items-center gap-3 ${
-            song.id === currentSong.id
-              ? 'bg-cyan-500/15 border-cyan-500/60'
-              : 'bg-obsidian hover:bg-elevated border-slate-800'
-          }">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-500/30 to-cyan-500/30 border border-slate-700 flex items-center justify-center text-sm">
-            🔥
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${song.title}</div>
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">${song.language} • ${song.targetWpm} WPM</div>
-          </div>
-        </button>
-      `).join('');
-    }
-
-    function renderCategories() {
-      const cats = ['All', '🔥 Viral', 'Hindi', 'Punjabi', 'Marathi', 'Bengali', 'English', 'Korean'];
-      document.getElementById('category-filters').innerHTML = cats.map(cat => `
-        <button onclick="filterSongs('${cat}')"
-          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-            selectedCategory === cat
-              ? 'bg-cyan-500 text-slate-950'
-              : 'bg-obsidian text-slate-400 hover:text-slate-200 border border-slate-800'
-          }">
-          ${cat}
-        </button>
-      `).join('');
-    }
-
-    window.filterSongs = function (cat) {
-      selectedCategory = cat;
-      renderCategories();
-      renderSongList();
-    };
-
-    function renderSongList() {
-      const filtered = selectedCategory === 'All'
-        ? songs
-        : selectedCategory === '🔥 Viral'
-          ? songs.filter(s => s.viral)
-          : songs.filter(s => s.language.toLowerCase() === selectedCategory.toLowerCase());
-
-      document.getElementById('song-count-badge').textContent = `${filtered.length} Tracks`;
-      document.getElementById('song-list').innerHTML = filtered.map(song => {
+    // 3. Render Song Cards
+    function renderSongCards() {
+      const container = document.getElementById('song-cards');
+      const filtered = currentFilter === 'all' ? SONGS : SONGS.filter(s => s.lang === currentFilter);
+      container.innerHTML = filtered.map(song => {
         const active = song.id === currentSong.id;
         return `
-          <div onclick="selectSong('${song.id}')"
-            class="p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${
+          <button onclick="selectSong('${song.id}')"
+            class="text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
               active
-                ? 'bg-cyan-500/12 border-cyan-500/50'
-                : 'bg-obsidian/80 border-slate-800/80 hover:border-slate-700'
+                ? 'bg-sky-500/15 border-sky-400/60 shadow-md shadow-sky-500/10'
+                : 'bg-slate-950/80 border-slate-800/90 hover:border-slate-700'
             }">
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-surface text-cyan-300">${song.language}</span>
-                ${song.viral ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300">VIRAL</span>' : ''}
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-slate-100 truncate mt-1">${song.title}</div>
-              <div class="text-[11px] text-slate-400 truncate">${song.artist}</div>
+              <div class="font-bold text-xs sm:text-sm text-white truncate">${song.title}</div>
+              <div class="text-[11px] text-slate-400 truncate">${song.lang} • ${song.targetWpm} WPM</div>
             </div>
-            <div class="shrink-0 text-right">
-              <div class="text-[11px] font-mono font-bold text-slate-300">${song.targetWpm} WPM</div>
-              <span class="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-md ${active ? 'bg-cyan-500 text-slate-950 font-extrabold' : 'bg-surface text-slate-400'}">
-                ${active ? 'Active' : 'Type'}
-              </span>
-            </div>
-          </div>
+            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">
+              ${song.tag}
+            </span>
+          </button>
         `;
       }).join('');
     }
 
-    window.selectSong = function (songId) {
-      const found = songs.find(s => s.id === songId);
+    function filterLanguage(lang) {
+      currentFilter = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isMatch = btn.dataset.lang === lang;
+        btn.className = `lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+          isMatch ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+        }`;
+      });
+      renderSongCards();
+    }
+
+    // 4. Select Song & Update Standard YouTube Embed
+    function selectSong(songId) {
+      const found = SONGS.find(s => s.id === songId);
       if (!found) return;
       currentSong = found;
 
-      document.getElementById('active-song-title').textContent = currentSong.title;
-      document.getElementById('active-song-artist').textContent = `${currentSong.artist} • ${currentSong.language}`;
-      document.getElementById('active-song-lang-badge').textContent = currentSong.language.toUpperCase();
-      document.getElementById('active-song-diff-badge').textContent = `${currentSong.targetWpm} WPM`;
-      document.getElementById('active-song-viral-badge').classList.toggle('hidden', !currentSong.viral);
+      // Update YouTube Iframe cleanly (no Error 153)
+      const iframe = document.getElementById('yt-iframe');
+      iframe.src = `https://www.youtube.com/embed/${currentSong.ytId}?rel=0&modestbranding=1`;
+      document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${currentSong.ytId}`;
 
-      if (ytReady && ytPlayer && typeof ytPlayer.cueVideoById === 'function') {
-        try { ytPlayer.cueVideoById(currentSong.youtubeId); } catch (e) {}
-      }
+      // Update Song Info
+      document.getElementById('song-lang-badge').textContent = currentSong.lang.toUpperCase();
+      document.getElementById('song-tag-badge').textContent = currentSong.tag;
+      document.getElementById('song-target-wpm').textContent = `Target: ${currentSong.targetWpm} WPM`;
+      document.getElementById('song-title').textContent = currentSong.title;
+      document.getElementById('song-artist').textContent = currentSong.artist;
 
-      renderViralCarousel();
-      renderSongList();
+      renderSongCards();
+      updateNativeHelperBar();
       restartSong();
-      switchView('arena');
-    };
-
-    window.restartSong = function () {
-      pauseTrack(false);
-      currentLineIdx = 0;
-      mistakeMap = {};
-      totalKeystrokes = 0;
-      correctKeystrokes = 0;
-      currentStreak = 0;
-      maxStreak = 0;
-      sessionStartTime = null;
-      simulatedClock = 0;
-      document.getElementById('typing-input').value = '';
-      document.getElementById('auto-paused-indicator').classList.add('hidden');
-      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
-        try { ytPlayer.seekTo(0); } catch (e) {}
-      }
-      prepareLineState();
-      renderLyricStage();
-      updateLiveTelemetry();
-    };
-
-    window.switchScript = function (mode) {
-      currentScript = mode;
-      const rBtn = document.getElementById('script-roman-btn');
-      const nBtn = document.getElementById('script-native-btn');
-      if (mode === 'roman') {
-        rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-violet-600 text-white shadow';
-        nBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200';
-      } else {
-        nBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-500 text-slate-950 shadow';
-        rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200';
-      }
-      prepareLineState();
-      renderLyricStage();
-      focusTypingInput();
-    };
-
-    window.changePlaybackSpeed = function (val) {
-      const rate = parseFloat(val);
-      if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
-        try { ytPlayer.setPlaybackRate(rate); } catch (e) {}
-      }
-      showToast(`Speed set to ${rate}x`);
-    };
-
-    // ==================== 8. PASSES & CHECKOUT RENDERING ====================
-    window.toggleRegion = function () {
-      setRegion(region === 'IN' ? 'GLOBAL' : 'IN');
-    };
-
-    window.setRegion = function (newRegion) {
-      region = newRegion;
-      document.getElementById('region-flag').textContent = region === 'IN' ? '🇮🇳' : '🌍';
-      document.getElementById('region-label').textContent = region === 'IN' ? 'INR' : 'USD';
-      document.getElementById('ad-price-hint').textContent = region === 'IN' ? '₹29 (UPI)' : '$1.99';
-      if (!userProfile.isPro) {
-        document.getElementById('header-pro-text').textContent = region === 'IN' ? 'Passes ₹29' : 'Passes $1.99';
-      }
-
-      // Update Passes Page Currency Buttons
-      const inBtn = document.getElementById('pass-curr-in');
-      const glBtn = document.getElementById('pass-curr-global');
-      if (region === 'IN') {
-        inBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500 text-slate-950 transition';
-        glBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200 transition';
-      } else {
-        glBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold bg-violet-500 text-white transition';
-        inBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-slate-200 transition';
-      }
-
-      renderPassesGrid();
-    };
-
-    function renderPassesGrid() {
-      const tiers = PASS_TIERS[region];
-      const container = document.getElementById('passes-cards-container');
-      container.innerHTML = tiers.map(tier => `
-        <div class="rounded-3xl p-5 flex flex-col justify-between transition ${
-          tier.highlight
-            ? 'bg-gradient-to-b from-cyan-950/60 via-surface to-surface border-2 border-cyan-400 shadow-2xl shadow-cyan-500/15 relative'
-            : 'amoled-card border border-slate-800'
-        }">
-          <div>
-            <span class="inline-block text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
-              tier.highlight ? 'bg-cyan-400 text-slate-950' : 'bg-obsidian text-slate-400 border border-slate-800'
-            }">${tier.badge}</span>
-            <h3 class="text-lg font-black text-slate-100 mt-3">${tier.name}</h3>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-3xl font-black text-slate-100">${tier.price}</span>
-              <span class="text-xs text-slate-400">${tier.period}</span>
-            </div>
-            <ul class="mt-4 flex flex-col gap-2 text-xs text-slate-300">
-              ${tier.features.map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${f}</span></li>`).join('')}
-            </ul>
-          </div>
-
-          <button onclick="openPassCheckout('${tier.id}')"
-            class="mt-6 w-full py-3 rounded-xl text-xs font-black transition ${
-              tier.id === 'free'
-                ? 'bg-obsidian border border-slate-700 text-slate-300 hover:bg-elevated'
-                : tier.highlight
-                  ? 'bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 shadow-lg hover:opacity-95'
-                  : 'bg-elevated hover:bg-slate-800 text-cyan-300 border border-cyan-500/30'
-            }">
-            ${tier.id === 'free' ? 'Start Typing Free' : `Get ${tier.name} (${tier.price})`}
-          </button>
-        </div>
-      `).join('');
     }
 
-    window.openPassCheckout = function (tierId) {
-      if (tierId === 'free') {
-        switchView('arena');
-        return;
-      }
-      const tier = PASS_TIERS[region].find(t => t.id === tierId);
-      if (!tier) return;
-      pendingCheckoutTier = tier;
-
-      document.getElementById('chk-plan-title').textContent = `${tier.name} (${tier.price})`;
-      document.getElementById('chk-plan-desc').textContent = `${tier.period} • Zero recurring charges`;
-
-      if (region === 'IN') {
-        document.getElementById('chk-india-box').classList.remove('hidden');
-        document.getElementById('chk-global-box').classList.add('hidden');
-        document.getElementById('chk-inr-amount').textContent = tier.price;
-      } else {
-        document.getElementById('chk-india-box').classList.add('hidden');
-        document.getElementById('chk-global-box').classList.remove('hidden');
-        document.getElementById('chk-usd-amount').textContent = tier.price;
-      }
-      openModal('checkout-modal');
-    };
-
-    window.confirmPassPayment = function () {
-      if (!pendingCheckoutTier) return;
-      userProfile.isPro = true;
-      userProfile.activePassName = `${pendingCheckoutTier.name} (${pendingCheckoutTier.price})`;
-      saveProfileToCloud();
-      closeModal('checkout-modal');
-      showToast(`🎉 ${pendingCheckoutTier.name} Unlocked! Ads removed & full songs active.`);
-      switchView('arena');
-    };
-
-    // ==================== 9. NAVIGATION, UI UPDATES & HELPERS ====================
-    window.switchView = function (viewName, subMode = null) {
-      ['view-arena', 'view-passes', 'view-leaderboard'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-      if (viewName === 'arena' && subMode) {
-        setGameMode(subMode);
-      }
-      if (viewName === 'passes') {
-        renderPassesGrid();
-      }
-      if (viewName === 'leaderboard') {
-        renderLeaderboard();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    function updateUserUI() {
-      const avatarChar = userProfile.name.charAt(0).toUpperCase();
-      document.getElementById('header-avatar').textContent = userProfile.isAuthenticated ? avatarChar : 'OTP';
-      document.getElementById('header-user-name').textContent = userProfile.isAuthenticated ? userProfile.name : 'Sign In / OTP';
-      document.getElementById('header-user-sub').textContent = userProfile.isPro ? '👑 Pass Active' : `Best: ${userProfile.bestWpm} WPM`;
-
-      document.getElementById('prof-modal-avatar').textContent = avatarChar;
-      document.getElementById('prof-modal-title').textContent = userProfile.name;
-      document.getElementById('prof-modal-contact').textContent = userProfile.contact || 'Cloud Session Ready';
-      document.getElementById('profile-name-input').value = userProfile.name;
-      document.getElementById('prof-best-wpm').textContent = `${userProfile.bestWpm} WPM`;
-      document.getElementById('prof-songs-count').textContent = userProfile.songsCompleted || 0;
-      document.getElementById('prof-plan-status').textContent = userProfile.isPro ? `👑 ${userProfile.activePassName}` : 'Free Tier';
-
-      // Hide Ads if Pass is Active
-      const adEls = ['top-ad-banner', 'sidebar-ad-card'];
-      if (userProfile.isPro) {
-        adEls.forEach(id => document.getElementById(id).classList.add('hidden'));
-        document.getElementById('header-pro-text').textContent = 'PASS ACTIVE ✓';
-      } else {
-        adEls.forEach(id => document.getElementById(id).classList.remove('hidden'));
-      }
-    }
-
-    function renderLeaderboard() {
-      const html = liveLeaderboard.map((item, idx) => `
-        <div class="flex items-center justify-between amoled-panel px-4 py-3 rounded-xl">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="font-mono font-black text-sm ${idx === 0 ? 'text-amber-400' : idx === 1 ? 'text-cyan-300' : 'text-slate-500'}">#${idx + 1}</span>
-            <div class="truncate">
-              <div class="font-bold text-xs sm:text-sm text-slate-100 flex items-center gap-1.5">
-                <span>${item.name}</span>
-                ${item.isPro ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">PRO</span>' : ''}
-              </div>
-              <div class="text-[11px] text-slate-400 truncate">${item.song} • ${item.script}</div>
-            </div>
-          </div>
-          <span class="font-mono font-black text-sm sm:text-base text-cyan-400 shrink-0">${item.wpm} WPM</span>
-        </div>
-      `).join('');
-      document.getElementById('full-leaderboard-list').innerHTML = html;
-    }
-
-    window.submitCustomSong = function () {
-      const title = document.getElementById('custom-title').value.trim() || 'Custom Viral Track';
-      const rawUrl = document.getElementById('custom-yt-url').value.trim() || 'LK7-_dgAVQE';
-      const lang = document.getElementById('custom-lang').value;
-      const rawLyrics = document.getElementById('custom-lyrics-text').value.trim();
-
-      if (!rawLyrics) {
-        showToast('Please paste at least one line of lyrics!');
-        return;
-      }
-      let videoId = rawUrl;
-      const match = rawUrl.match(/(?:v=|\/)([0-9A-Za-z_-]{11})/);
+    function loadCustomYouTube() {
+      const raw = document.getElementById('custom-yt-input').value.trim();
+      if (!raw) return;
+      let videoId = raw;
+      const match = raw.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
       if (match && match[1]) videoId = match[1];
 
-      const linesArr = rawLyrics.split('\n').map(l => l.trim()).filter(Boolean).map((text, i) => ({
-        start: i * 6,
-        end: (i + 1) * 6,
-        roman: text,
-        native: text
-      }));
-
-      const customTrack = {
-        id: 'custom-' + Date.now(),
-        title,
-        artist: 'Custom YouTube Import',
-        youtubeId: videoId,
-        language: lang,
-        viral: true,
-        targetWpm: 45,
-        lines: linesArr
-      };
-
-      songs = [customTrack, ...songs];
-      selectedCategory = 'All';
-      renderViralCarousel();
-      renderCategories();
-      renderSongList();
-      selectSong(customTrack.id);
-      closeModal('custom-song-modal');
-    };
-
-    window.saveUserName = function () {
-      const val = document.getElementById('profile-name-input').value.trim();
-      if (!val) return;
-      userProfile.name = val;
-      saveProfileToCloud();
-      showToast('Profile name updated!');
-    };
-
-    window.copyFlexCard = function () {
-      const wpm = document.getElementById('res-wpm').textContent;
-      const acc = document.getElementById('res-acc').textContent;
-      const text = `🎧 Typed "${currentSong.title}" at ${wpm} WPM (${acc} accuracy) on songtyping.in! Try beating my score 🔥`;
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('📋 Scorecard copied! Ready to paste on WhatsApp/Instagram!');
-    };
-
-    function showToast(msg) {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'amoled-card border border-cyan-500/50 text-slate-100 text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl pointer-events-auto';
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      if (videoId.length === 11) {
+        document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+        document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${videoId}`;
+        document.getElementById('song-title').textContent = 'Custom YouTube Track';
+        document.getElementById('song-artist').textContent = `Video ID: ${videoId}`;
+        document.getElementById('custom-yt-input').value = '';
+        focusTypingInput();
+      } else {
+        alert('Please enter a valid YouTube link or 11-character Video ID.');
+      }
     }
 
-    window.openModal = (id) => document.getElementById(id).classList.remove('hidden');
-    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
-    window.focusTypingInput = () => document.getElementById('typing-input').focus();
+    // 5. Mode & Script Controls
+    function setGameMode(mode) {
+      gameMode = mode;
+      document.getElementById('mode-full').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        mode === 'full' ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white'
+      }`;
+      document.getElementById('mode-missing').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        mode === 'missing' ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white'
+      }`;
+      restartSong();
+    }
 
-    // Typing input listener
-    document.getElementById('typing-input').addEventListener('input', (e) => {
-      const val = e.target.value;
-      if (!val) return;
-      const lastChar = Array.from(val).pop();
-      e.target.value = '';
-      processTypedCharacter(lastChar);
-    });
+    function setScriptMode(script) {
+      scriptMode = script;
+      document.getElementById('script-roman').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        script === 'roman' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+      }`;
+      document.getElementById('script-native').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        script === 'native' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+      }`;
+      updateNativeHelperBar();
+      restartSong();
+    }
 
-    // Boot App
-    window.addEventListener('DOMContentLoaded', () => {
-      renderViralCarousel();
-      renderCategories();
-      renderSongList();
-      renderPassesGrid();
-      renderLeaderboard();
-      prepareLineState();
-      renderLyricStage();
-      updateUserUI();
-      startSyncLoop();
-      initFirebase();
-    });
+    function updateNativeHelperBar() {
+      const bar = document.getElementById('native-helper-bar');
+      const list = document.getElementById('native-keys-list');
+      if (scriptMode === 'native' && currentSong.nativeKeys && currentSong.nativeKeys.length > 0) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        list.innerHTML = currentSong.nativeKeys.map(ch => `
+          <button type="button" onclick="insertNativeChar('${ch}')"
+            class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-sky-500/20 border border-slate-700 text-sm font-mono text-sky-200">
+            ${ch}
+          </button>
+        `).join('');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+    }
+
+    function insertNativeChar(ch) {
+      const inp = document.getElementById('hidden-input');
+      inp.value += ch;
+      handleTypingInput();
+      inp.focus();
+    }
+
+    function toggleLoopLine() {
+      loopLine = !loopLine;
+      const btn = document.getElementById('btn-loop');
+      btn.textContent = `Loop Line: ${loopLine ? 'ON' : 'OFF'}`;
+      btn.className = `px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+        loopLine ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-slate-900 border-slate-700 text-slate-300'
+      }`;
+      focusTypingInput();
+    }
+
+    // 6. Core Typing Engine
+    function getTargetLineText(idx) {
+      const lineObj = currentSong.lines[idx];
+      if (!lineObj) return '';
+      if (scriptMode === 'native') return lineObj.native;
+      if (gameMode === 'missing') return lineObj.missing.replace(/_+/g, 'song');
+      return lineObj.roman;
+    }
+
+    function restartSong() {
+      lineIndex = 0;
+      typedText = '';
+      startTime = null;
+      totalKeystrokes = 0;
+      correctKeystrokes = 0;
+      streak = 0;
+      document.getElementById('hidden-input').value = '';
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('arena-status').textContent = 'Ready — Start typing the highlighted line below';
+      updateStatsUI();
+      renderLyrics();
+    }
+
+    function renderLyrics() {
+      const prevEl = document.getElementById('line-prev');
+      const currEl = document.getElementById('line-current');
+      const nextEl = document.getElementById('line-next');
+
+      prevEl.textContent = lineIndex > 0 ? getTargetLineText(lineIndex - 1) : '';
+      nextEl.textContent = lineIndex + 1 < currentSong.lines.length ? getTargetLineText(lineIndex + 1) : 'End of track';
+
+      const target = getTargetLineText(lineIndex);
+      let html = '';
+
+      for (let i = 0; i < target.length; i++) {
+        const expected = target[i];
+        const typed = typedText[i];
+
+        if (typed === undefined) {
+          if (i === typedText.length) {
+            html += `<span class="border-b-2 border-sky-400 text-white bg-sky-500/15 px-0.5 rounded-sm caret-blink">${expected === ' ' ? '&nbsp;' : expected}</span>`;
+          } else {
+            html += `<span class="text-slate-400">${expected}</span>`;
+          }
+        } else if (typed === expected) {
+          html += `<span class="text-emerald-400">${expected}</span>`;
+        } else {
+          html += `<span class="text-rose-400 bg-rose-500/20 rounded px-0.5 underline">${expected === ' ' ? '␣' : expected}</span>`;
+        }
+      }
+
+      currEl.innerHTML = html;
+      document.getElementById('stat-line').textContent = `${lineIndex + 1}/${currentSong.lines.length}`;
+    }
+
+    function focusTypingInput() {
+      document.getElementById('hidden-input').focus();
+    }
+
+    document.getElementById('hidden-input').addEventListener('input', handleTypingInput);
+
+    function handleTypingInput() {
+      const inp = document.getElementById('hidden-input');
+      const val = inp.value;
+      const target = getTargetLineText(lineIndex);
+
+      if (!startTime && val.length > 0) {
+        startTime = Date.now();
+        document.getElementById('arena-status').textContent = 'Typing live... keep your rhythm steady!';
+      }
+
+      // Track newly typed character accuracy & weak keys
+      if (val.length > typedText.length) {
+        const newIdx = val.length - 1;
+        const typedChar = val[newIdx];
+        const expectedChar = target[newIdx];
+        totalKeystrokes++;
+
+        if (typedChar === expectedChar) {
+          correctKeystrokes++;
+          streak++;
+        } else {
+          streak = 0;
+          if (expectedChar && expectedChar !== ' ') {
+            const k = expectedChar.toLowerCase();
+            userState.weakKeys[k] = (userState.weakKeys[k] || 0) + 1;
+          }
+        }
+      }
+
+      typedText = val;
+      updateStatsUI();
+
+      // Check Line Completion
+      if (typedText.length >= target.length) {
+        if (loopLine) {
+          typedText = '';
+          inp.value = '';
+        } else if (lineIndex + 1 < currentSong.lines.length) {
+          lineIndex++;
+          typedText = '';
+          inp.value = '';
+        } else {
+          completeTrack();
+          return;
+        }
+      }
+
+      renderLyrics();
+    }
+
+    function updateStatsUI() {
+      const elapsedMins = startTime ? Math.max((Date.now() - startTime) / 60000, 0.03) : 0;
+      const wpm = elapsedMins > 0 ? Math.round((correctKeystrokes / 5) / elapsedMins) : 0;
+      const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+
+      document.getElementById('stat-wpm').textContent = wpm;
+      document.getElementById('stat-acc').textContent = `${acc}%`;
+      document.getElementById('stat-streak').textContent = streak;
+      return { wpm, acc };
+    }
+
+    function completeTrack() {
+      const { wpm, acc } = updateStatsUI();
+      document.getElementById('arena-status').textContent = 'Completed! Check your score below.';
+
+      // Record progress to User State
+      if (wpm > userState.bestWpm) userState.bestWpm = wpm;
+      userState.songsCompleted += 1;
+      userState.todayCount += 1;
+      userState.history.unshift({
+        song: currentSong.title,
+        lang: currentSong.lang,
+        wpm,
+        acc,
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      if (userState.history.length > 20) userState.history.pop();
+      saveUserState();
+
+      // Show Result Banner
+      document.getElementById('res-title').textContent = `${currentSong.title} — ${wpm} WPM!`;
+      document.getElementById('res-summary').textContent = `Accuracy: ${acc}% • Personal Best: ${userState.bestWpm} WPM • Saved to Profile & Progress Tracker.`;
+      document.getElementById('result-banner').classList.remove('hidden');
+      updateStudioImproverTip();
+    }
+
+    // 7. Weak-Key Progress Improver Drill Generator
+    function getTopWeakKeys(limit = 5) {
+      return Object.entries(userState.weakKeys)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit);
+    }
+
+    function updateStudioImproverTip() {
+      const top = getTopWeakKeys(4);
+      const tipBox = document.getElementById('studio-improver-tip');
+      if (top.length > 0) {
+        tipBox.classList.remove('hidden');
+        tipBox.classList.add('flex');
+        document.getElementById('tip-weak-keys').textContent = top.map(([k]) => `"${k}"`).join(', ');
+      } else {
+        tipBox.classList.add('hidden');
+      }
+    }
+
+    function startWeakKeyDrill() {
+      const top = getTopWeakKeys(4).map(([k]) => k);
+      const focusKeys = top.length > 0 ? top : ['a', 's', 'k', 'r'];
+      const k1 = focusKeys[0] || 'a';
+      const k2 = focusKeys[1] || 's';
+      const k3 = focusKeys[2] || 'k';
+      const k4 = focusKeys[3] || 'r';
+
+      const customDrillSong = {
+        id: 'weak-drill',
+        title: `Smart Weak-Key Drill (${focusKeys.join(' ').toUpperCase()})`,
+        artist: 'songtyping.in Progress Improver',
+        lang: 'Drill',
+        tag: 'ACCURACY BOOSTER',
+        targetWpm: Math.max(userState.bestWpm + 5, 40),
+        ytId: currentSong.ytId,
+        nativeKeys: [],
+        lines: [
+          { roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm`, native: `${k1}${k2}${k1} ${k2}${k1}${k2} steady rhythm`, missing: `${k1}${k2}${k1} steady rhythm` },
+          { roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, native: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, missing: `karo abhyas achhi speed` },
+          { roman: `${k1}${k4}${k2}${k3} ${k3}${k2}${k4}${k1} clean fingers zero mistakes`, native: `${k1}${k4}${k2}${k3} clean fingers zero mistakes`, missing: `clean fingers zero mistakes` }
+        ]
+      };
+
+      currentSong = customDrillSong;
+      scriptMode = 'roman';
+      gameMode = 'full';
+      document.getElementById('song-lang-badge').textContent = 'CUSTOM DRILL';
+      document.getElementById('song-tag-badge').textContent = 'PROGRESS IMPROVER';
+      document.getElementById('song-title').textContent = customDrillSong.title;
+      document.getElementById('song-artist').textContent = 'Targeted practice generated from your missed keys';
+      switchView('studio');
+      restartSong();
+      focusTypingInput();
+    }
+
+    // 8. Profile & Progress View Rendering
+    function switchView(view) {
+      document.getElementById('view-studio').classList.toggle('hidden', view !== 'studio');
+      document.getElementById('view-profile').classList.toggle('hidden', view !== 'profile');
+      if (view === 'profile') renderProfileDashboard();
+    }
+
+    function openProfileView() {
+      if (!userState.loggedIn) {
+        openAuthModal();
+        return;
+      }
+      switchView('profile');
+    }
+
+    function renderProfileDashboard() {
+      document.getElementById('prof-name').textContent = userState.name;
+      document.getElementById('prof-avatar').textContent = (userState.name[0] || 'U').toUpperCase();
+      document.getElementById('prof-contact').textContent = userState.contact || 'Verified Member • Local & Cloud Sync Ready';
+      document.getElementById('prof-logout-btn').classList.toggle('hidden', !userState.loggedIn);
+
+      document.getElementById('prof-best-wpm').textContent = `${userState.bestWpm} WPM`;
+      document.getElementById('prof-songs-count').textContent = userState.songsCompleted;
+      document.getElementById('prof-daily-goal').textContent = `${Math.min(userState.todayCount, 5)} / 5`;
+
+      const avgAcc = userState.history.length > 0
+        ? Math.round(userState.history.reduce((sum, h) => sum + h.acc, 0) / userState.history.length)
+        : 100;
+      document.getElementById('prof-avg-acc').textContent = `${avgAcc}%`;
+
+      // Render Weak Keys Heatmap
+      const weakGrid = document.getElementById('weak-keys-grid');
+      const sortedWeak = getTopWeakKeys(12);
+      if (sortedWeak.length === 0) {
+        weakGrid.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-4">No typos recorded yet — play a song to analyze your keys!</div>`;
+      } else {
+        weakGrid.innerHTML = sortedWeak.map(([key, count]) => `
+          <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-center">
+            <div class="text-lg font-mono font-extrabold text-rose-300">${key}</div>
+            <div class="text-[10px] text-slate-400">${count} misses</div>
+          </div>
+        `).join('');
+
+        const worstKey = sortedWeak[0][0].toUpperCase();
+        document.getElementById('improver-advice').innerHTML = `
+          <strong class="text-sky-300">Coach Recommendation:</strong> You missed <span class="font-mono font-bold text-amber-300">"${worstKey}"</span> (${sortedWeak[0][1]} times). Slow down by 5 WPM on words containing "${worstKey}" and run the <strong>Custom Drill</strong> above twice before your next fast track.
+        `;
+      }
+
+      // Render Session History
+      const histList = document.getElementById('session-history-list');
+      if (userState.history.length === 0) {
+        histList.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center">No completed tracks yet. Finish your first song in the Studio!</div>`;
+      } else {
+        histList.innerHTML = userState.history.map(item => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/90">
+            <div>
+              <div class="text-xs font-bold text-white">${item.song}</div>
+              <div class="text-[11px] text-slate-400">${item.lang} • ${item.date}</div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-sm font-extrabold text-sky-400">${item.wpm} WPM</div>
+              <div class="text-[11px] text-emerald-400">${item.acc}% Acc</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function clearUserHistory() {
+      if (!confirm('Reset your WPM history and weak-key stats?')) return;
+      userState.bestWpm = 0;
+      userState.songsCompleted = 0;
+      userState.todayCount = 0;
+      userState.weakKeys = {};
+      userState.history = [];
+      saveUserState();
+      renderProfileDashboard();
+      updateStudioImproverTip();
+    }
+
+    // 9. Login / Mobile OTP Authentication
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function setAuthTab(tab) {
+      document.getElementById('form-otp').classList.toggle('hidden', tab !== 'otp');
+      document.getElementById('form-email').classList.toggle('hidden', tab !== 'email');
+      document.getElementById('tab-otp').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'otp' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('tab-email').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'email' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
+    }
+
+    function handleOtpFlow() {
+      const name = document.getElementById('otp-name').value.trim() || 'Abhishek';
+      const phone = document.getElementById('otp-phone').value.trim();
+
+      if (!generatedOtp) {
+        if (!/^\d{10}$/.test(phone)) {
+          alert('Please enter a valid 10-digit Indian mobile number.');
+          return;
+        }
+        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('demo-otp-hint').textContent = generatedOtp;
+        document.getElementById('otp-code-box').classList.remove('hidden');
+        document.getElementById('otp-action-btn').textContent = 'Verify OTP & Login';
+      } else {
+        const entered = document.getElementById('otp-code-input').value.trim();
+        if (entered !== generatedOtp) {
+          alert('Incorrect OTP. Please enter the 6-digit code shown above.');
+          return;
+        }
+        userState.loggedIn = true;
+        userState.name = name;
+        userState.contact = `+91 ${phone}`;
+        generatedOtp = '';
+        saveUserState();
+        closeAuthModal();
+        switchView('profile');
+      }
+    }
+
+    function handleEmailLogin() {
+      const name = document.getElementById('email-name').value.trim();
+      const email = document.getElementById('email-addr').value.trim();
+      if (!name || !email.includes('@')) {
+        alert('Please enter your name and a valid email address.');
+        return;
+      }
+      userState.loggedIn = true;
+      userState.name = name;
+      userState.contact = email;
+      saveUserState();
+      closeAuthModal();
+      switchView('profile');
+    }
+
+    function logoutUser() {
+      userState.loggedIn = false;
+      saveUserState();
+      switchView('studio');
+    }
+
+    function updateAuthUI() {
+      const authArea = document.getElementById('auth-area');
+      const wpmBadge = document.getElementById('nav-best-wpm');
+
+      if (userState.bestWpm > 0) {
+        wpmBadge.classList.remove('hidden');
+        wpmBadge.textContent = `${userState.bestWpm} WPM`;
+      } else {
+        wpmBadge.classList.add('hidden');
+      }
+
+      if (userState.loggedIn) {
+        authArea.innerHTML = `
+          <button onclick="openProfileView()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>${userState.name.split(' ')[0]}</span>
+          </button>
+        `;
+      } else {
+        authArea.innerHTML = `
+          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 hover:opacity-95 text-white shadow-md">
+            Login / OTP
+          </button>
+        `;
+      }
+    }
+
+    // Initialize App
+    renderSongCards();
+    updateAuthUI();
+    updateStudioImproverTip();
+    renderLyrics();
   </script>
 </body>
 </html>
