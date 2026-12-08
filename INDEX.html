@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>songtyping.in — Universal & Indian Lyrics Typing Studio</title>
+  <title>songtyping.in — India & World Music Lyrics Typing SaaS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
   <script>
@@ -33,9 +33,9 @@
       font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
     }
     .glass-card {
-      background: linear-gradient(145deg, rgba(19, 25, 41, 0.90), rgba(13, 17, 28, 0.97));
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(145deg, rgba(19, 25, 41, 0.92), rgba(13, 17, 28, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: 0 14px 38px -10px rgba(0, 0, 0, 0.8);
     }
     .caret-blink {
       animation: blink 1s step-end infinite;
@@ -49,7 +49,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Top Navbar -->
+  <!-- Top SaaS Navbar -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06080F]/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
@@ -60,20 +60,25 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-lg tracking-tight text-white">songtyping<span class="text-sky-400">.in</span></span>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Universal Beta</span>
+            <span id="nav-plan-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Free Plan</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Type with Indian & World Music • Search by Song, Artist & Speed</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Rhythm-Synced Lyrics Typing • Indian & Global Catalog</p>
         </div>
       </div>
 
-      <!-- Navigation & Auth Controls -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Navigation, Subscription Timer & Auth -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         <button onclick="switchView('studio')" id="nav-studio" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">
-          Typing Studio
+          Studio
+        </button>
+
+        <button onclick="openPassesModal()" id="nav-passes-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
+          <span>Passes & UPI</span>
+          <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
         </button>
 
         <button onclick="openProfileView()" id="nav-profile" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
-          <span>My Profile & Progress</span>
+          <span>Profile & Progress</span>
           <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-mono">0 WPM</span>
         </button>
 
@@ -89,6 +94,17 @@
   <!-- Main Studio View -->
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
+    <!-- Free Tier Daily Quota & Upgrade Strip (Hidden automatically when Pro Pass is active) -->
+    <div id="free-quota-bar" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-amber-500/25">
+      <div class="flex items-center gap-2.5 text-xs">
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">FREE TIER</span>
+        <span class="text-slate-300">Daily Full Songs Remaining: <strong id="free-songs-left" class="text-white font-mono">2 / 2</strong> (All songs include 30s rhythm preview)</span>
+      </div>
+      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">
+        Unlock Unlimited from ₹29 (UPI) →
+      </button>
+    </div>
+
     <!-- Universal Song, Artist & Speed Search + Filters -->
     <section class="glass-card rounded-2xl p-4 space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -103,7 +119,7 @@
           />
           <button
             onclick="searchOnYouTubePopup()"
-            title="Search this query directly on YouTube"
+            title="Search this query on YouTube"
             class="absolute right-1.5 top-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition"
           >
             YT Search ↗
@@ -114,7 +130,7 @@
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
           <span class="text-[11px] font-semibold text-slate-400 mr-1 shrink-0">Speed:</span>
           <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white shrink-0">All Speeds</button>
-          <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Beginner (&lt;40 WPM)</button>
+          <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Beginner (&lt;40)</button>
           <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Medium (40–55)</button>
           <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">Pro / Rap (55+)</button>
         </div>
@@ -136,33 +152,29 @@
       </div>
 
       <!-- Filtered Song Cards Grid -->
-      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
+      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-52 overflow-y-auto pr-1"></div>
     </section>
 
-    <!-- Main Player + Song Controls Grid -->
+    <!-- Main Player + Rhythm Sync Controls Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Standard Reliable YouTube IFrame Embed -->
+      <!-- Official YouTube Player with Rhythm Sync API -->
       <div class="lg:col-span-5 glass-card rounded-2xl p-3 flex flex-col justify-between">
         <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
-          <iframe
-            id="yt-iframe"
-            class="w-full h-full"
-            src="https://www.youtube.com/embed/BddP6PYo2gs?rel=0&modestbranding=1"
-            title="YouTube Music Player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
+          <div id="yt-player-mount" class="w-full h-full"></div>
         </div>
-        <div class="flex items-center justify-between mt-2.5 px-1 text-xs text-slate-400">
-          <span>Press Play on video, then type in the box below</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 px-1 text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <span id="yt-time-readout" class="font-mono text-sky-400">0:00 / 0:00</span>
+            <span>•</span>
+            <button onclick="seekToCurrentVerse()" class="text-slate-300 hover:text-sky-300 underline">Sync Video to Line</button>
+          </div>
           <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-medium">
-            Open in YouTube ↗
+            YouTube ↗
           </a>
         </div>
       </div>
 
-      <!-- Song Details, Mode Switchers & Custom Link -->
+      <!-- Song Details, Rhythm Controls & Custom YT Loader -->
       <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -174,25 +186,37 @@
           <p id="song-artist" class="text-sm text-slate-400 mt-0.5">Arijit Singh • Pritam</p>
         </div>
 
-        <!-- Game Mode & Script Switchers -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Game Mode, Script & Rhythm Sync Controls -->
+        <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
             <button onclick="setGameMode('full')" id="mode-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">
-              Full Lyrics Sync
+              Full Lyrics
             </button>
             <button onclick="setGameMode('missing')" id="mode-missing" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
-              Complete the Lyrics
+              Complete Lyrics
             </button>
           </div>
 
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
             <button onclick="setScriptMode('roman')" id="script-roman" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 text-white transition">
-              Roman / Hinglish
+              Hinglish / Roman
             </button>
             <button onclick="setScriptMode('native')" id="script-native" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
-              Native (हिंदी / ਪੰਜਾਬੀ / বাংলা)
+              Native Script
             </button>
           </div>
+
+          <!-- Smart Rhythm Auto-Pause Toggle (Safe, non-looping) -->
+          <button onclick="toggleRhythmSync()" id="btn-rhythm-sync" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500/50 transition">
+            Beat Pause: OFF
+          </button>
+
+          <!-- Playback Speed -->
+          <select id="yt-speed-select" onchange="changePlaybackSpeed()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-200 focus:outline-none">
+            <option value="0.75">0.75x Slow</option>
+            <option value="1" selected>1.0x Normal</option>
+            <option value="1.25">1.25x Fast</option>
+          </select>
 
           <button onclick="toggleLoopLine()" id="btn-loop" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500/50 transition">
             Loop Line: OFF
@@ -208,7 +232,7 @@
           <input
             id="custom-yt-input"
             type="text"
-            placeholder="Paste any YouTube song link or 11-char Video ID to load..."
+            placeholder="Paste any YouTube song link or 11-char Video ID..."
             class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
           />
           <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
@@ -218,13 +242,13 @@
       </div>
     </section>
 
-    <!-- Live Typing Arena (Visible Input + Karaoke Display) -->
+    <!-- Live Rhythm-Synced Typing Arena -->
     <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border border-sky-500/30">
       <!-- Live Metrics Bar -->
       <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="arena-status" class="text-xs font-semibold text-slate-300">Ready — Type the highlighted line inside the input box below</span>
+          <span id="arena-status" class="text-xs font-semibold text-slate-300">Typing auto-starts the music — match the beat below!</span>
         </div>
 
         <div class="flex items-center gap-5 font-mono">
@@ -237,13 +261,24 @@
             <span id="stat-acc" class="text-xl font-extrabold text-emerald-400">100%</span>
           </div>
           <div>
-            <span class="text-[10px] uppercase text-slate-500 block">Streak</span>
+            <span class="text-[10px] uppercase text-slate-500 block">Combo</span>
             <span id="stat-streak" class="text-xl font-extrabold text-violet-400">0</span>
           </div>
           <div>
-            <span class="text-[10px] uppercase text-slate-500 block">Line</span>
+            <span class="text-[10px] uppercase text-slate-500 block">Verse</span>
             <span id="stat-line" class="text-xl font-extrabold text-slate-200">1/4</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Real-Time YouTube Beat Rhythm Progress Bar -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span id="verse-window-label">Verse Beat Window: 0:14 – 0:20</span>
+          <span id="rhythm-sync-badge" class="text-sky-400">Music Rhythm Sync Active</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+          <div id="beat-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-violet-500 to-rose-400 transition-all duration-150"></div>
         </div>
       </div>
 
@@ -263,10 +298,10 @@
         <div id="line-next" class="text-xs sm:text-sm font-mono text-slate-500 min-h-[20px] select-none"></div>
       </div>
 
-      <!-- Visible, Unmissable Active Typing Input Box -->
+      <!-- Visible Active Typing Input Box -->
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
-          <span>Active Typing Box (auto-advances when line finishes)</span>
+          <span>Active Typing Box (auto-plays YouTube music on first keystroke)</span>
           <span id="char-progress" class="font-mono text-sky-400">0 / 0 chars</span>
         </div>
         <input
@@ -287,12 +322,21 @@
           <span class="font-bold">Smart Progress Improver:</span> Your most missed keys are <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.
         </div>
         <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition">
-          Practice Weak-Key Drill Now
+          Practice Weak-Key Drill
         </button>
       </div>
     </section>
 
-    <!-- Song Completed Result Card -->
+    <!-- Free Ad Slot (Automatically hidden when user holds an active Pass) -->
+    <section id="free-ad-slot" class="glass-card rounded-2xl p-4 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-400">Ad • Free Tier</span>
+        <p class="text-xs text-slate-300">Remove all ads, unlock unlimited songs & get custom YT lyrics sync with a <strong>₹29 Starter Pass</strong>.</p>
+      </div>
+      <button onclick="openPassesModal()" class="text-xs font-bold text-sky-400 hover:underline">Upgrade Now →</button>
+    </section>
+
+    <!-- Song Completed Result & Viral Share Card -->
     <section id="result-banner" class="hidden glass-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -301,37 +345,44 @@
           <p id="res-summary" class="text-sm text-slate-300 mt-1">Speed: 45 WPM • Accuracy: 96% • Progress saved to your profile.</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
+          <button onclick="shareScoreCard()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">
+            Copy / Share Flex Score
+          </button>
           <button onclick="restartSong()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">
             Play Again
           </button>
           <button onclick="openProfileView()" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950">
-            View Progress & Weak Keys
+            View Progress
           </button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Profile, Progress Tracker & Progress Improver View -->
+  <!-- Profile, Progress Tracker, Subscription & Payment Ledger View -->
   <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
-    <!-- Profile Header -->
+    <!-- Profile & Subscription Header -->
     <section class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-violet-600 flex items-center justify-center text-2xl font-extrabold text-slate-950">
           U
         </div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Active Learner</span>
+            <span id="prof-sub-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Free Plan</span>
           </div>
           <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login with Mobile OTP or Email to sync your stats permanently</p>
+          <p id="prof-sub-countdown" class="text-xs font-mono text-emerald-400 mt-1 hidden"></p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openPassesModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
+          Extend / Buy Pass (UPI)
+        </button>
         <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">
-          ← Back to Typing Studio
+          ← Back to Studio
         </button>
         <button id="prof-logout-btn" onclick="logoutUser()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
           Logout
@@ -344,12 +395,12 @@
       <div class="glass-card rounded-2xl p-4">
         <span class="text-xs text-slate-400">Personal Best Speed</span>
         <div id="prof-best-wpm" class="text-3xl font-extrabold text-sky-400 font-mono mt-1">0 WPM</div>
-        <span class="text-[11px] text-emerald-400 mt-1 block">Keep typing to set record</span>
+        <span class="text-[11px] text-emerald-400 mt-1 block">Top recorded speed</span>
       </div>
       <div class="glass-card rounded-2xl p-4">
         <span class="text-xs text-slate-400">Average Accuracy</span>
         <div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Target: 95%+ for clean flow</span>
+        <span class="text-[11px] text-slate-400 mt-1 block">Target: 95%+ clean flow</span>
       </div>
       <div class="glass-card rounded-2xl p-4">
         <span class="text-xs text-slate-400">Songs & Drills Completed</span>
@@ -357,13 +408,13 @@
         <span class="text-[11px] text-slate-400 mt-1 block">Across all languages</span>
       </div>
       <div class="glass-card rounded-2xl p-4">
-        <span class="text-xs text-slate-400">Daily Goal Progress</span>
-        <div id="prof-daily-goal" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0 / 5</div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Tracks completed today</span>
+        <span class="text-xs text-slate-400">Subscription Time Left</span>
+        <div id="prof-time-card" class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono mt-1">Free Tier</div>
+        <span id="prof-time-sub" class="text-[11px] text-slate-400 mt-1 block">2 full songs/day</span>
       </div>
     </section>
 
-    <!-- Progress Improver & Weak-Key Analyzer -->
+    <!-- Weak-Key Improver & History -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -386,8 +437,8 @@
       <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-extrabold text-white">Recent Sessions & Speed History</h2>
-            <p class="text-xs text-slate-400">Your latest song runs and drill scores</p>
+            <h2 class="text-base font-extrabold text-white">Recent Sessions & UPI Pass Ledger</h2>
+            <p class="text-xs text-slate-400">Typing scores and verified UPI pass activations</p>
           </div>
           <button onclick="clearUserHistory()" class="text-[11px] text-slate-500 hover:text-rose-400">Reset Stats</button>
         </div>
@@ -397,15 +448,121 @@
     </section>
   </main>
 
-  <!-- Professional Login / Mobile OTP Modal -->
+  <!-- SaaS Passes & Direct UPI Checkout Modal (abhibhdauriya / 8810915344) -->
+  <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
+      <button onclick="closePassesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Zero-Subscription One-Time Passes</span>
+        <h2 class="text-2xl font-extrabold text-white mt-0.5">Unlock Unlimited Songs & Ad-Free Studio</h2>
+        <p class="text-xs text-slate-400 mt-1">Pay once via Indian UPI (GPay / PhonePe / Paytm). Time stacks automatically on top of any active pass.</p>
+      </div>
+
+      <!-- 3 Sachet Plans -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div onclick="selectPassPlan(29, 7, '7-Day Starter Pass')" id="plan-29" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800 hover:border-sky-500/60 transition">
+          <div class="text-xs font-bold text-slate-400">7-Day Starter</div>
+          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹29 <span class="text-xs font-normal text-slate-400">/ 7 days</span></div>
+          <ul class="text-[11px] text-slate-300 mt-2.5 space-y-1">
+            <li>• Unlimited Full Songs</li>
+            <li>• Zero Banner Ads</li>
+            <li>• Weak-Key Drills</li>
+          </ul>
+        </div>
+
+        <div onclick="selectPassPlan(79, 30, '30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-4 bg-sky-500/10 border-2 border-sky-400 transition relative">
+          <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded text-[10px] font-extrabold bg-sky-400 text-slate-950">MOST POPULAR</span>
+          <div class="text-xs font-bold text-sky-300">30-Day Viral Pro</div>
+          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹79 <span class="text-xs font-normal text-slate-400">/ 30 days</span></div>
+          <ul class="text-[11px] text-slate-200 mt-2.5 space-y-1">
+            <li>• Everything in Starter</li>
+            <li>• Custom YouTube Links</li>
+            <li>• Complete-the-Lyrics Mode</li>
+          </ul>
+        </div>
+
+        <div onclick="selectPassPlan(299, 365, '365-Day Annual Master Pass')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800 hover:border-violet-500/60 transition">
+          <div class="text-xs font-bold text-violet-300">365-Day Annual</div>
+          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹299 <span class="text-xs font-normal text-slate-400">/ 1 year</span></div>
+          <ul class="text-[11px] text-slate-300 mt-2.5 space-y-1">
+            <li>• Best Value (₹25/mo)</li>
+            <li>• All Regional & Global Scripts</li>
+            <li>• Verified Pro Badge</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Direct UPI Checkout Box -->
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- Dynamic Scannable QR -->
+        <div class="md:col-span-4 flex flex-col items-center justify-center bg-white p-3 rounded-xl">
+          <img id="upi-qr-img" src="" alt="Scan UPI QR" class="w-40 h-40 object-contain" />
+          <span class="text-[10px] font-bold text-slate-900 mt-1">Scan with GPay / PhonePe / Paytm</span>
+        </div>
+
+        <!-- UPI ID, Handle Selector, Direct App Link & UTR Activation -->
+        <div class="md:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] text-slate-400 block">Selected Plan & Amount</span>
+              <span id="checkout-plan-label" class="text-base font-extrabold text-white">30-Day Viral Pro Pass — ₹79</span>
+            </div>
+            <!-- UPI Handle Switcher -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400">UPI Handle:</span>
+              <select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-sky-300 focus:outline-none">
+                <option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option>
+                <option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option>
+                <option value="abhibhdauriya@okicici">abhibhdauriya@okicici</option>
+                <option value="abhibhdauriya@paytm">abhibhdauriya@paytm</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Copy UPI ID / Mobile Number -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="copyTextValue(document.getElementById('upi-handle-select').value, 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 font-mono">
+              Copy UPI ID
+            </button>
+            <button onclick="copyTextValue('8810915344', 'UPI Mobile Number')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-mono">
+              Copy No: 8810915344
+            </button>
+            <a id="upi-mobile-intent" href="#" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-200 font-bold">
+              Open UPI App (Mobile) ↗
+            </a>
+          </div>
+
+          <!-- 12-Digit UTR Verification -->
+          <div class="pt-2 border-t border-slate-800 space-y-2">
+            <label class="text-xs text-slate-300 font-semibold block">Step 2: Enter 12-Digit UPI UTR / Reference No. to Activate Pass</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="utr-input"
+                type="text"
+                maxlength="16"
+                placeholder="e.g. 434512987654"
+                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+              />
+              <button onclick="activatePassWithUtr()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 hover:opacity-95 transition">
+                Verify & Unlock Pass
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Mobile OTP Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
 
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">songtyping.in Account</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Save Progress & Track WPM</h2>
-        <p class="text-xs text-slate-400 mt-1">Sign in via Mobile OTP or Email to unlock your personal Progress Improver.</p>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Save Progress, Pass Time & WPM</h2>
+        <p class="text-xs text-slate-400 mt-1">Sign in via Mobile OTP or Email to sync your profile and subscription.</p>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -454,8 +611,10 @@
     </div>
   </div>
 
+  <!-- Official YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // 1. Universal & Indian Songs Catalog (Searchable by Title, Artist, Language & Speed)
+    // 1. Universal & Indian Songs Catalog with Beat Timestamps (start/end seconds)
     const SONGS = [
       {
         id: 'kesariya',
@@ -467,10 +626,10 @@
         ytId: 'BddP6PYo2gs',
         nativeKeys: ['क', 'स', 'र', 'य', 'ा', 'ि', 'ी', 'े', 'ै', 'ो', 'ं', 'ह', 'प'],
         lines: [
-          { roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' },
-          { roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' },
-          { roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' },
-          { roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }
+          { start: 14, end: 20, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' },
+          { start: 20, end: 27, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' },
+          { start: 27, end: 33, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' },
+          { start: 33, end: 41, roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }
         ]
       },
       {
@@ -483,10 +642,10 @@
         ytId: 'Umqb9KENgmk',
         nativeKeys: ['त', 'ु', 'म', 'ह', 'ी', 'ो', 'अ', 'ब', 'ज', 'ि', 'ं', 'द', 'ग'],
         lines: [
-          { roman: 'Hum tere bin ab reh nahi sakte', native: 'हम तेरे बिन अब रह नहीं सकते', missing: 'Hum tere bin ab ___ nahi sakte' },
-          { roman: 'Tere bina kya wajood mera', native: 'तेरे बिना क्या वजूद मेरा', missing: 'Tere bina kya ______ mera' },
-          { roman: 'Kyunki tum hi ho ab tum hi ho', native: 'क्योंकि तुम ही हो अब तुम ही हो', missing: 'Kyunki tum hi ho ab ___ hi ho' },
-          { roman: 'Zindagi ab tum hi ho', native: 'ज़िन्दगी अब तुम ही हो', missing: 'Zindagi ab ___ hi ho' }
+          { start: 18, end: 25, roman: 'Hum tere bin ab reh nahi sakte', native: 'हम तेरे बिन अब रह नहीं सकते', missing: 'Hum tere bin ab ___ nahi sakte' },
+          { start: 25, end: 32, roman: 'Tere bina kya wajood mera', native: 'तेरे बिना क्या वजूद मेरा', missing: 'Tere bina kya ______ mera' },
+          { start: 42, end: 49, roman: 'Kyunki tum hi ho ab tum hi ho', native: 'क्योंकि तुम ही हो अब तुम ही हो', missing: 'Kyunki tum hi ho ab ___ hi ho' },
+          { start: 49, end: 56, roman: 'Zindagi ab tum hi ho', native: 'ज़िन्दगी अब तुम ही हो', missing: 'Zindagi ab ___ hi ho' }
         ]
       },
       {
@@ -499,10 +658,10 @@
         ytId: 'gJLVT_THnog',
         nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
         lines: [
-          { roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
-          { roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
-          { roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
-          { roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
+          { start: 12, end: 18, roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
+          { start: 18, end: 24, roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
+          { start: 24, end: 30, roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
+          { start: 30, end: 37, roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
         ]
       },
       {
@@ -515,10 +674,10 @@
         ytId: 'h4bM7C8X8C8',
         nativeKeys: ['न', 'म', 'स', '्', 'त', 'ु', 'े', 'क', 'र', 'ो', 'भा', 'ई'],
         lines: [
-          { roman: 'Namastute namastute bhai log ko namastute', native: 'नमस्तुते नमस्तुते भाई लोग को नमस्तुते', missing: 'Namastute _________ bhai log ko namastute' },
-          { roman: 'Kalam chale tez jaise chalti hai bullet train', native: 'कलम चले तेज़ जैसे चलती है बुलेट ट्रेन', missing: 'Kalam chale tez jaise ______ hai bullet train' },
-          { roman: 'Seedhe Maut baj raha hai har ek gali mein', native: 'सीधे मौत बज रहा है हर एक गली में', missing: 'Seedhe Maut baj raha hai har ek ____ mein' },
-          { roman: 'Haath upar karo jab beat gire floor pe', native: 'हाथ ऊपर करो जब बीट गिरे फ्लोर पे', missing: 'Haath upar karo jab ____ gire floor pe' }
+          { start: 15, end: 21, roman: 'Namastute namastute bhai log ko namastute', native: 'नमस्तुते नमस्तुते भाई लोग को नमस्तुते', missing: 'Namastute _________ bhai log ko namastute' },
+          { start: 21, end: 27, roman: 'Kalam chale tez jaise chalti hai bullet train', native: 'कलम चले तेज़ जैसे चलती है बुलेट ट्रेन', missing: 'Kalam chale tez jaise ______ hai bullet train' },
+          { start: 27, end: 33, roman: 'Seedhe Maut baj raha hai har ek gali mein', native: 'सीधे मौत बज रहा है हर एक गली में', missing: 'Seedhe Maut baj raha hai har ek ____ mein' },
+          { start: 33, end: 40, roman: 'Haath upar karo jab beat gire floor pe', native: 'हाथ ऊपर करो जब बीट गिरे फ्लोर पे', missing: 'Haath upar karo jab ____ gire floor pe' }
         ]
       },
       {
@@ -531,10 +690,10 @@
         ytId: 'LK7-_dgAVQE',
         nativeKeys: ['ਤ', 'ੌ', 'ਬ', 'ਾ', 'ਹ', 'ੁ', 'ਸ', 'ਨ', 'ਿ', 'ਕ', 'ਲ', 'ਗ', 'ਈ'],
         lines: [
-          { roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba tauba tauba' },
-          { roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' },
-          { roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' },
-          { roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }
+          { start: 16, end: 22, roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba tauba tauba' },
+          { start: 22, end: 28, roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' },
+          { start: 28, end: 34, roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' },
+          { start: 34, end: 40, roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }
         ]
       },
       {
@@ -547,10 +706,10 @@
         ytId: 'ekr2nIex040',
         nativeKeys: ['아', '파', '트', '채', '영', '이', '가', '좋', '아', '하', '는'],
         lines: [
-          { roman: 'Chaeyeongi ga johahaneun random game', native: '채영이가 좋아하는 랜덤 게임', missing: 'Chaeyeongi ga johahaneun ______ game' },
-          { roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu apateu' },
-          { roman: 'Kissy face kissy face sent to your phone', native: '키시 페이스 보냈어 네 폰으로', missing: 'Kissy face kissy face ____ to your phone' },
-          { roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어', missing: 'Hold on hold on I am on my ___' }
+          { start: 10, end: 16, roman: 'Chaeyeongi ga johahaneun random game', native: '채영이가 좋아하는 랜덤 게임', missing: 'Chaeyeongi ga johahaneun ______ game' },
+          { start: 16, end: 22, roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu apateu' },
+          { start: 22, end: 28, roman: 'Kissy face kissy face sent to your phone', native: '키시 페이스 보냈어 네 폰으로', missing: 'Kissy face kissy face ____ to your phone' },
+          { start: 28, end: 35, roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어', missing: 'Hold on hold on I am on my ___' }
         ]
       },
       {
@@ -563,10 +722,10 @@
         ytId: '2gcsgfzqN8k',
         nativeKeys: ['झ', 'ि', 'ं', 'ग', 'ा', 'ट', 'स', 'ै', 'र', 'ा', 'त', 'य', 'ा'],
         lines: [
-          { roman: 'Urat hotay dhadadhad lal zhalay rang', native: 'उरात होतंय धडधड लाल झालंय रंग', missing: 'Urat hotay ________ lal zhalay rang' },
-          { roman: 'Aata zing zing zing zing zingaat', native: 'आता झिंग झिंग झिंग झिंग झिंगाट', missing: 'Aata zing zing zing zing _______' },
-          { roman: 'Sairat zhala ji aata jeev rangla', native: 'सैराट झालं जी आता जीव रंगला', missing: 'Sairat zhala ji aata jeev ______' },
-          { roman: 'Vajtay dhol aani tashe ghumtat', native: 'वाजतंय ढोल आणि ताशे घुमतात', missing: 'Vajtay ____ aani tashe ghumtat' }
+          { start: 22, end: 29, roman: 'Urat hotay dhadadhad lal zhalay rang', native: 'उरात होतंय धडधड लाल झालंय रंग', missing: 'Urat hotay ________ lal zhalay rang' },
+          { start: 29, end: 36, roman: 'Aata zing zing zing zing zingaat', native: 'आता झिंग झिंग झिंग झिंग झिंगाट', missing: 'Aata zing zing zing zing _______' },
+          { start: 36, end: 43, roman: 'Sairat zhala ji aata jeev rangla', native: 'सैराट झालं जी आता जीव रंगला', missing: 'Sairat zhala ji aata jeev ______' },
+          { start: 43, end: 50, roman: 'Vajtay dhol aani tashe ghumtat', native: 'वाजतंय ढोल आणि ताशे घुमतात', missing: 'Vajtay ____ aani tashe ghumtat' }
         ]
       },
       {
@@ -579,10 +738,10 @@
         ytId: 'j06kB_2_R3M',
         nativeKeys: ['ত', 'ু', 'ম', 'ি', 'য', 'া', 'ক', 'ে', 'ভ', 'া', 'ল', 'ব', 'স'],
         lines: [
-          { roman: 'Tumi jake bhalobasho snaner ghore bashpe dekho', native: 'তুমি যাকে ভালোবাসো স্নানের ঘরে বাষ্পে দেখো', missing: 'Tumi jake __________ snaner ghore bashpe dekho' },
-          { roman: 'Tar kache jao tar kache jao', native: 'তার কাছে যাও তার কাছে যাও', missing: 'Tar kache jao tar _____ jao' },
-          { roman: 'Amar kache esho na aar', native: 'আমার কাছে এসো না আর', missing: 'Amar kache ____ na aar' },
-          { roman: 'Tomar chaya porchhe na aar', native: 'তোমার ছায়া পড়ছে না আর', missing: 'Tomar _____ porchhe na aar' }
+          { start: 18, end: 26, roman: 'Tumi jake bhalobasho snaner ghore bashpe dekho', native: 'তুমি যাকে ভালোবাসো স্নানের ঘরে বাষ্পে দেখো', missing: 'Tumi jake __________ snaner ghore bashpe dekho' },
+          { start: 26, end: 33, roman: 'Tar kache jao tar kache jao', native: 'তার কাছে যাও তার কাছে যাও', missing: 'Tar kache jao tar _____ jao' },
+          { start: 33, end: 40, roman: 'Amar kache esho na aar', native: 'আমার কাছে এসো না আর', missing: 'Amar kache ____ na aar' },
+          { start: 40, end: 47, roman: 'Tomar chaya porchhe na aar', native: 'তোমার ছায়া পড়ছে না আর', missing: 'Tomar _____ porchhe na aar' }
         ]
       },
       {
@@ -595,22 +754,25 @@
         ytId: '4NRXx6U8ABQ',
         nativeKeys: [],
         lines: [
-          { roman: 'I have been tryna call I have been on my own for long enough', native: 'I have been tryna call I have been on my own for long enough', missing: 'I have been _____ call I have been on my own' },
-          { roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' },
-          { roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' },
-          { roman: 'I am running out of time cause I can see the sun light up the sky', native: 'I am running out of time cause I can see the sun light up the sky', missing: 'I am running out of ____ cause I can see the sun' }
+          { start: 27, end: 34, roman: 'I have been tryna call I have been on my own for long enough', native: 'I have been tryna call I have been on my own for long enough', missing: 'I have been _____ call I have been on my own' },
+          { start: 54, end: 61, roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' },
+          { start: 61, end: 68, roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' },
+          { start: 68, end: 76, roman: 'I am running out of time cause I can see the sun light up the sky', native: 'I am running out of time cause I can see the sun light up the sky', missing: 'I am running out of ____ cause I can see the sun' }
         ]
       }
     ];
 
-    // 2. App & User Progress State
+    // 2. App, Subscription & User Progress State
+    let ytPlayer = null;
+    let ytReady = false;
     let currentSong = SONGS[0];
     let currentLangFilter = 'all';
     let currentSpeedFilter = 'all';
     let searchQuery = '';
-    let gameMode = 'full';     // 'full' | 'missing'
-    let scriptMode = 'roman';  // 'roman' | 'native'
+    let gameMode = 'full';
+    let scriptMode = 'roman';
     let loopLine = false;
+    let rhythmSyncPause = false;
     let lineIndex = 0;
     let typedText = '';
     let startTime = null;
@@ -619,7 +781,12 @@
     let streak = 0;
     let generatedOtp = '';
 
-    let userState = JSON.parse(localStorage.getItem('songtyping_user_v1')) || {
+    // Checkout Selection
+    let selectedPlanAmount = 79;
+    let selectedPlanDays = 30;
+    let selectedPlanName = '30-Day Viral Pro Pass';
+
+    let userState = JSON.parse(localStorage.getItem('songtyping_saas_v2')) || {
       loggedIn: false,
       name: 'Guest Typist',
       contact: '',
@@ -627,8 +794,11 @@
       songsCompleted: 0,
       todayCount: 0,
       todayDate: new Date().toDateString(),
+      proExpiresAt: 0,
+      activePlanName: 'Free Plan',
       weakKeys: {},
-      history: []
+      history: [],
+      payments: []
     };
 
     if (userState.todayDate !== new Date().toDateString()) {
@@ -637,12 +807,151 @@
       saveUserState();
     }
 
+    function isProActive() {
+      return userState.proExpiresAt && userState.proExpiresAt > Date.now();
+    }
+
     function saveUserState() {
-      localStorage.setItem('songtyping_user_v1', JSON.stringify(userState));
+      localStorage.setItem('songtyping_saas_v2', JSON.stringify(userState));
+      updateSubscriptionUI();
       updateAuthUI();
     }
 
-    // 3. Search & Multi-Filter Engine (Song + Artist + Language + Typing Speed)
+    // 3. Official YouTube Player API & Beat Rhythm Sync Loop
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player-mount', {
+        videoId: currentSong.ytId,
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: () => { ytReady = true; }
+        }
+      });
+    }
+
+    function formatSeconds(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    // Smooth 250ms Rhythm & Subscription Countdown Tick
+    setInterval(() => {
+      updateLiveSubscriptionCountdown();
+
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const curr = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      document.getElementById('yt-time-readout').textContent = `${formatSeconds(curr)} / ${formatSeconds(dur)}`;
+
+      const lineObj = currentSong.lines[lineIndex];
+      if (!lineObj) return;
+
+      const vStart = lineObj.start || 0;
+      const vEnd = lineObj.end || (vStart + 7);
+      const span = Math.max(vEnd - vStart, 1);
+      const pct = Math.min(100, Math.max(0, ((curr - vStart) / span) * 100));
+      document.getElementById('beat-progress-bar').style.width = `${pct}%`;
+
+      // Safe Non-Looping Beat Sync: only pauses if user enabled Beat Pause AND video passed the verse end while user hasn't finished typing
+      const state = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+      if (rhythmSyncPause && state === 1 && curr > vEnd + 0.8 && typedText.length < getTargetLineText(lineIndex).length) {
+        ytPlayer.pauseVideo();
+        document.getElementById('arena-status').textContent = 'Beat Pause: Finish typing this line to resume the song!';
+      }
+    }, 250);
+
+    function seekToCurrentVerse() {
+      if (!ytReady || !ytPlayer) return;
+      const lineObj = currentSong.lines[lineIndex];
+      if (lineObj && typeof lineObj.start === 'number') {
+        ytPlayer.seekTo(lineObj.start, true);
+        ytPlayer.playVideo();
+      }
+      focusTypingInput();
+    }
+
+    function toggleRhythmSync() {
+      rhythmSyncPause = !rhythmSyncPause;
+      const btn = document.getElementById('btn-rhythm-sync');
+      btn.textContent = `Beat Pause: ${rhythmSyncPause ? 'ON' : 'OFF'}`;
+      btn.className = `px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+        rhythmSyncPause ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-slate-900 border-slate-700 text-slate-300'
+      }`;
+      focusTypingInput();
+    }
+
+    function changePlaybackSpeed() {
+      const rate = parseFloat(document.getElementById('yt-speed-select').value);
+      if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+        ytPlayer.setPlaybackRate(rate);
+      }
+      focusTypingInput();
+    }
+
+    // 4. Subscription Countdown & Tier UI
+    function formatRemainingTime(ms) {
+      if (ms <= 0) return 'Expired';
+      const totalMins = Math.floor(ms / 60000);
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      if (days > 0) return `${days}d ${hours}h ${mins}m left`;
+      return `${hours}h ${mins}m left`;
+    }
+
+    function updateLiveSubscriptionCountdown() {
+      const active = isProActive();
+      const remMs = userState.proExpiresAt - Date.now();
+      const timerPill = document.getElementById('nav-timer-pill');
+      const countdownEl = document.getElementById('prof-sub-countdown');
+      const timeCard = document.getElementById('prof-time-card');
+
+      if (active) {
+        const label = formatRemainingTime(remMs);
+        timerPill.classList.remove('hidden');
+        timerPill.textContent = label;
+        if (countdownEl) {
+          countdownEl.classList.remove('hidden');
+          countdownEl.textContent = `Active: ${userState.activePlanName} (${label})`;
+        }
+        if (timeCard) timeCard.textContent = label;
+      } else {
+        timerPill.classList.add('hidden');
+        if (countdownEl) countdownEl.classList.add('hidden');
+        if (timeCard) timeCard.textContent = 'Free Tier';
+      }
+    }
+
+    function updateSubscriptionUI() {
+      const active = isProActive();
+      const planBadge = document.getElementById('nav-plan-badge');
+      const quotaBar = document.getElementById('free-quota-bar');
+      const adSlot = document.getElementById('free-ad-slot');
+      const leftEl = document.getElementById('free-songs-left');
+
+      if (active) {
+        planBadge.textContent = 'PRO PASS ACTIVE';
+        planBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        quotaBar.classList.add('hidden');
+        adSlot.classList.add('hidden');
+      } else {
+        planBadge.textContent = 'Free Plan';
+        planBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
+        quotaBar.classList.remove('hidden');
+        adSlot.classList.remove('hidden');
+        const remSongs = Math.max(0, 2 - userState.todayCount);
+        leftEl.textContent = `${remSongs} / 2`;
+      }
+      updateLiveSubscriptionCountdown();
+    }
+
+    // 5. Search & Multi-Filter Engine
     function handleCatalogSearch() {
       searchQuery = document.getElementById('song-search-input').value.trim().toLowerCase();
       renderSongCards();
@@ -696,9 +1005,9 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="col-span-full p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-slate-400">No catalog song matched "<strong class="text-white">${searchQuery}</strong>" with current filters.</span>
+            <span class="text-xs text-slate-400">No catalog song matched "<strong class="text-white">${searchQuery}</strong>".</span>
             <button onclick="searchOnYouTubePopup()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              Find "${searchQuery || 'Song'}" on YouTube ↗
+              Search "${searchQuery || 'Song'}" on YouTube ↗
             </button>
           </div>
         `;
@@ -718,11 +1027,9 @@
               <div class="font-bold text-xs sm:text-sm text-white truncate">${song.title}</div>
               <div class="text-[11px] text-slate-400 truncate">${song.artist} • ${song.lang}</div>
             </div>
-            <div class="shrink-0 text-right">
-              <span class="block text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">
-                ${song.targetWpm} WPM
-              </span>
-            </div>
+            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">
+              ${song.targetWpm} WPM
+            </span>
           </button>
         `;
       }).join('');
@@ -733,14 +1040,15 @@
       window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' lyrics')}`, '_blank', 'noopener');
     }
 
-    // 4. Select Song & Update Standard YouTube Embed
+    // 6. Select Song & Custom YouTube Loader
     function selectSong(songId) {
       const found = SONGS.find(s => s.id === songId);
       if (!found) return;
       currentSong = found;
 
-      const iframe = document.getElementById('yt-iframe');
-      iframe.src = `https://www.youtube.com/embed/${currentSong.ytId}?rel=0&modestbranding=1`;
+      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById(currentSong.ytId);
+      }
       document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${currentSong.ytId}`;
 
       document.getElementById('song-lang-badge').textContent = currentSong.lang.toUpperCase();
@@ -756,6 +1064,10 @@
     }
 
     function loadCustomYouTube() {
+      if (!isProActive() && userState.todayCount >= 2) {
+        openPassesModal();
+        return;
+      }
       const raw = document.getElementById('custom-yt-input').value.trim();
       if (!raw) return;
       let videoId = raw;
@@ -763,7 +1075,9 @@
       if (match && match[1]) videoId = match[1];
 
       if (videoId.length === 11) {
-        document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+        if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById(videoId);
+        }
         document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${videoId}`;
         document.getElementById('song-title').textContent = 'Custom YouTube Track';
         document.getElementById('song-artist').textContent = `Video ID: ${videoId}`;
@@ -774,7 +1088,7 @@
       }
     }
 
-    // 5. Mode & Script Controls
+    // 7. Mode & Script Controls
     function setGameMode(mode) {
       gameMode = mode;
       document.getElementById('mode-full').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
@@ -835,7 +1149,7 @@
       focusTypingInput();
     }
 
-    // 6. Core Typing Engine
+    // 8. Core Rhythm-Connected Typing Engine
     function getTargetLineText(idx) {
       const lineObj = currentSong.lines[idx];
       if (!lineObj) return '';
@@ -854,7 +1168,8 @@
       const inp = document.getElementById('typing-input');
       if (inp) inp.value = '';
       document.getElementById('result-banner').classList.add('hidden');
-      document.getElementById('arena-status').textContent = 'Ready — Type the highlighted line inside the input box below';
+      document.getElementById('arena-status').textContent = 'Typing auto-starts the music — match the beat below!';
+      document.getElementById('beat-progress-bar').style.width = '0%';
       updateStatsUI();
       renderLyrics();
     }
@@ -863,6 +1178,12 @@
       const prevEl = document.getElementById('line-prev');
       const currEl = document.getElementById('line-current');
       const nextEl = document.getElementById('line-next');
+
+      const lineObj = currentSong.lines[lineIndex];
+      if (lineObj) {
+        document.getElementById('verse-window-label').textContent =
+          `Verse Beat Window: ${formatSeconds(lineObj.start)} – ${formatSeconds(lineObj.end)}`;
+      }
 
       prevEl.textContent = lineIndex > 0 ? getTargetLineText(lineIndex - 1) : '';
       nextEl.textContent = lineIndex + 1 < currentSong.lines.length ? getTargetLineText(lineIndex + 1) : 'End of track';
@@ -904,9 +1225,20 @@
       const val = inp.value;
       const target = getTargetLineText(lineIndex);
 
+      // Auto-start or resume YouTube music when user types
+      if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+        const pState = ytPlayer.getPlayerState();
+        if (pState !== 1) {
+          if (!startTime && currentSong.lines[0] && typeof currentSong.lines[0].start === 'number') {
+            ytPlayer.seekTo(currentSong.lines[0].start, true);
+          }
+          ytPlayer.playVideo();
+        }
+      }
+
       if (!startTime && val.length > 0) {
         startTime = Date.now();
-        document.getElementById('arena-status').textContent = 'Typing live... keep your rhythm steady!';
+        document.getElementById('arena-status').textContent = 'Synced & playing — keep your rhythm steady!';
       }
 
       if (val.length > typedText.length) {
@@ -930,10 +1262,18 @@
       typedText = val;
       updateStatsUI();
 
+      // Free Tier soft gate after Verse 2 if user exhausted 2 full free songs today
+      if (!isProActive() && userState.todayCount >= 2 && lineIndex >= 1 && typedText.length >= target.length) {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+        openPassesModal();
+        return;
+      }
+
       if (typedText.length >= target.length) {
         if (loopLine) {
           typedText = '';
           inp.value = '';
+          seekToCurrentVerse();
         } else if (lineIndex + 1 < currentSong.lines.length) {
           lineIndex++;
           typedText = '';
@@ -960,12 +1300,13 @@
 
     function completeTrack() {
       const { wpm, acc } = updateStatsUI();
-      document.getElementById('arena-status').textContent = 'Completed! Check your score below.';
+      document.getElementById('arena-status').textContent = 'Track Completed! Check your score below.';
 
       if (wpm > userState.bestWpm) userState.bestWpm = wpm;
       userState.songsCompleted += 1;
       userState.todayCount += 1;
       userState.history.unshift({
+        type: 'song',
         song: currentSong.title,
         lang: currentSong.lang,
         wpm,
@@ -976,12 +1317,89 @@
       saveUserState();
 
       document.getElementById('res-title').textContent = `${currentSong.title} — ${wpm} WPM!`;
-      document.getElementById('res-summary').textContent = `Accuracy: ${acc}% • Personal Best: ${userState.bestWpm} WPM • Saved to Profile & Progress Tracker.`;
+      document.getElementById('res-summary').textContent = `Accuracy: ${acc}% • Personal Best: ${userState.bestWpm} WPM • Saved to Profile.`;
       document.getElementById('result-banner').classList.remove('hidden');
       updateStudioImproverTip();
     }
 
-    // 7. Weak-Key Progress Improver Drill Generator
+    function shareScoreCard() {
+      const { wpm, acc } = updateStatsUI();
+      const text = `I just typed "${currentSong.title}" at ${wpm} WPM (${acc}% Accuracy) on songtyping.in! Try beating my speed on your favorite Indian & global songs.`;
+      copyTextValue(text, 'Viral Score Card');
+    }
+
+    // 9. Passes & Direct UPI Checkout Logic (abhibhdauriya / 8810915344)
+    function openPassesModal() {
+      document.getElementById('passes-modal').classList.remove('hidden');
+      selectPassPlan(selectedPlanAmount, selectedPlanDays, selectedPlanName);
+    }
+
+    function closePassesModal() {
+      document.getElementById('passes-modal').classList.add('hidden');
+    }
+
+    function selectPassPlan(amount, days, name) {
+      selectedPlanAmount = amount;
+      selectedPlanDays = days;
+      selectedPlanName = name;
+
+      [29, 79, 299].forEach(amt => {
+        const card = document.getElementById(`plan-${amt}`);
+        if (!card) return;
+        if (amt === amount) {
+          card.className = 'plan-card cursor-pointer rounded-xl p-4 bg-sky-500/15 border-2 border-sky-400 transition relative';
+        } else {
+          card.className = 'plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800 hover:border-slate-700 transition relative';
+        }
+      });
+
+      document.getElementById('checkout-plan-label').textContent = `${name} — ₹${amount}`;
+      refreshUpiQr();
+    }
+
+    function refreshUpiQr() {
+      const upiId = document.getElementById('upi-handle-select').value;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('SongTyping India')}&am=${selectedPlanAmount}&cu=INR&tn=${encodeURIComponent(selectedPlanName)}`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
+
+      document.getElementById('upi-qr-img').src = qrApi;
+      document.getElementById('upi-mobile-intent').href = upiUri;
+    }
+
+    function copyTextValue(val, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => alert(`${label} copied: ${val}`));
+      } else {
+        prompt(`Copy ${label}:`, val);
+      }
+    }
+
+    function activatePassWithUtr() {
+      const utr = document.getElementById('utr-input').value.trim();
+      if (!/^[a-zA-Z0-9]{10,16}$/.test(utr)) {
+        alert('Please enter a valid 12-digit UPI UTR / Reference number from your payment receipt.');
+        return;
+      }
+
+      const now = Date.now();
+      const baseTime = isProActive() ? userState.proExpiresAt : now;
+      userState.proExpiresAt = baseTime + selectedPlanDays * 24 * 60 * 60 * 1000;
+      userState.activePlanName = selectedPlanName;
+
+      userState.payments.unshift({
+        plan: selectedPlanName,
+        amount: selectedPlanAmount,
+        utr,
+        date: new Date().toLocaleDateString()
+      });
+
+      document.getElementById('utr-input').value = '';
+      saveUserState();
+      closePassesModal();
+      alert(`${selectedPlanName} Activated! Unlimited songs & ad-free studio unlocked.`);
+    }
+
+    // 10. Weak-Key Progress Improver
     function getTopWeakKeys(limit = 5) {
       return Object.entries(userState.weakKeys)
         .sort((a, b) => b[1] - a[1])
@@ -1003,12 +1421,9 @@
     function startWeakKeyDrill() {
       const top = getTopWeakKeys(4).map(([k]) => k);
       const focusKeys = top.length > 0 ? top : ['a', 's', 'k', 'r'];
-      const k1 = focusKeys[0] || 'a';
-      const k2 = focusKeys[1] || 's';
-      const k3 = focusKeys[2] || 'k';
-      const k4 = focusKeys[3] || 'r';
+      const [k1, k2, k3, k4] = [focusKeys[0] || 'a', focusKeys[1] || 's', focusKeys[2] || 'k', focusKeys[3] || 'r'];
 
-      const customDrillSong = {
+      currentSong = {
         id: 'weak-drill',
         title: `Smart Weak-Key Drill (${focusKeys.join(' ').toUpperCase()})`,
         artist: 'songtyping.in Progress Improver',
@@ -1018,25 +1433,24 @@
         ytId: currentSong.ytId,
         nativeKeys: [],
         lines: [
-          { roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm`, native: `${k1}${k2}${k1} steady rhythm`, missing: `${k1}${k2}${k1} steady rhythm` },
-          { roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, native: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, missing: `karo abhyas achhi speed` },
-          { roman: `${k1}${k4}${k2}${k3} ${k3}${k2}${k4}${k1} clean fingers zero mistakes`, native: `${k1}${k4}${k2}${k3} clean fingers zero mistakes`, missing: `clean fingers zero mistakes` }
+          { start: 0, end: 8, roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm`, native: `${k1}${k2}${k1} steady rhythm`, missing: `${k1}${k2}${k1} steady rhythm` },
+          { start: 8, end: 16, roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, native: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana`, missing: `karo abhyas achhi speed` },
+          { start: 16, end: 24, roman: `${k1}${k4}${k2}${k3} ${k3}${k2}${k4}${k1} clean fingers zero mistakes`, native: `${k1}${k4}${k2}${k3} clean fingers zero mistakes`, missing: `clean fingers zero mistakes` }
         ]
       };
 
-      currentSong = customDrillSong;
       scriptMode = 'roman';
       gameMode = 'full';
       document.getElementById('song-lang-badge').textContent = 'CUSTOM DRILL';
       document.getElementById('song-tag-badge').textContent = 'PROGRESS IMPROVER';
-      document.getElementById('song-title').textContent = customDrillSong.title;
+      document.getElementById('song-title').textContent = currentSong.title;
       document.getElementById('song-artist').textContent = 'Targeted practice generated from your missed keys';
       switchView('studio');
       restartSong();
       focusTypingInput();
     }
 
-    // 8. Profile & Progress View Rendering
+    // 11. Profile & Progress View
     function switchView(view) {
       document.getElementById('view-studio').classList.toggle('hidden', view !== 'studio');
       document.getElementById('view-profile').classList.toggle('hidden', view !== 'profile');
@@ -1054,12 +1468,25 @@
     function renderProfileDashboard() {
       document.getElementById('prof-name').textContent = userState.name;
       document.getElementById('prof-avatar').textContent = (userState.name[0] || 'U').toUpperCase();
-      document.getElementById('prof-contact').textContent = userState.contact || 'Verified Member • Local & Cloud Sync Ready';
+      document.getElementById('prof-contact').textContent = userState.contact || 'Verified Member';
       document.getElementById('prof-logout-btn').classList.toggle('hidden', !userState.loggedIn);
+
+      const active = isProActive();
+      const subBadge = document.getElementById('prof-sub-badge');
+      const timeSub = document.getElementById('prof-time-sub');
+      if (active) {
+        subBadge.textContent = userState.activePlanName;
+        subBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        timeSub.textContent = `Expires: ${new Date(userState.proExpiresAt).toLocaleString()}`;
+      } else {
+        subBadge.textContent = 'Free Plan';
+        subBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700';
+        timeSub.textContent = '2 full songs/day';
+      }
+      updateLiveSubscriptionCountdown();
 
       document.getElementById('prof-best-wpm').textContent = `${userState.bestWpm} WPM`;
       document.getElementById('prof-songs-count').textContent = userState.songsCompleted;
-      document.getElementById('prof-daily-goal').textContent = `${Math.min(userState.todayCount, 5)} / 5`;
 
       const avgAcc = userState.history.length > 0
         ? Math.round(userState.history.reduce((sum, h) => sum + h.acc, 0) / userState.history.length)
@@ -1080,27 +1507,35 @@
 
         const worstKey = sortedWeak[0][0].toUpperCase();
         document.getElementById('improver-advice').innerHTML = `
-          <strong class="text-sky-300">Coach Recommendation:</strong> You missed <span class="font-mono font-bold text-amber-300">"${worstKey}"</span> (${sortedWeak[0][1]} times). Slow down by 5 WPM on words containing "${worstKey}" and run the <strong>Custom Drill</strong> above twice before your next fast track.
+          <strong class="text-sky-300">Coach Recommendation:</strong> You missed <span class="font-mono font-bold text-amber-300">"${worstKey}"</span> (${sortedWeak[0][1]} times). Run the <strong>Custom Drill</strong> above twice before your next fast track.
         `;
       }
 
       const histList = document.getElementById('session-history-list');
-      if (userState.history.length === 0) {
-        histList.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center">No completed tracks yet. Finish your first song in the Studio!</div>`;
-      } else {
-        histList.innerHTML = userState.history.map(item => `
-          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/90">
-            <div>
-              <div class="text-xs font-bold text-white">${item.song}</div>
-              <div class="text-[11px] text-slate-400">${item.lang} • ${item.date}</div>
-            </div>
-            <div class="text-right font-mono">
-              <div class="text-sm font-extrabold text-sky-400">${item.wpm} WPM</div>
-              <div class="text-[11px] text-emerald-400">${item.acc}% Acc</div>
-            </div>
+      const paymentItems = (userState.payments || []).map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div>
+            <div class="text-xs font-bold text-emerald-300">${p.plan} (₹${p.amount})</div>
+            <div class="text-[11px] text-slate-400 font-mono">UTR: ${p.utr} • ${p.date}</div>
           </div>
-        `).join('');
-      }
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ACTIVE</span>
+        </div>
+      `).join('');
+
+      const songItems = userState.history.map(item => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/90">
+          <div>
+            <div class="text-xs font-bold text-white">${item.song}</div>
+            <div class="text-[11px] text-slate-400">${item.lang} • ${item.date}</div>
+          </div>
+          <div class="text-right font-mono">
+            <div class="text-sm font-extrabold text-sky-400">${item.wpm} WPM</div>
+            <div class="text-[11px] text-emerald-400">${item.acc}% Acc</div>
+          </div>
+        </div>
+      `).join('');
+
+      histList.innerHTML = (paymentItems + songItems) || `<div class="text-xs text-slate-500 py-6 text-center">No completed tracks or passes yet.</div>`;
     }
 
     function clearUserHistory() {
@@ -1115,7 +1550,7 @@
       updateStudioImproverTip();
     }
 
-    // 9. Login / Mobile OTP Authentication
+    // 12. Login / Mobile OTP Authentication
     function openAuthModal() {
       document.getElementById('auth-modal').classList.remove('hidden');
     }
@@ -1208,8 +1643,9 @@
       }
     }
 
-    // Initialize App
+    // Initialize SaaS Studio
     renderSongCards();
+    updateSubscriptionUI();
     updateAuthUI();
     updateStudioImproverTip();
     renderLyrics();
